@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="navy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>スティックカウント1</title>
+  <meta id="appThemeColorMeta" name="theme-color" content="#060b16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="スティックカウント1">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: 'rgb(var(--c-navy-950) / <alpha-value>)',
+              900: 'rgb(var(--c-navy-900) / <alpha-value>)',
+              850: 'rgb(var(--c-navy-850) / <alpha-value>)'
+            },
+            slate: {
+              950: 'rgb(var(--c-slate-950) / <alpha-value>)',
+              900: 'rgb(var(--c-slate-900) / <alpha-value>)',
+              850: 'rgb(var(--c-slate-850) / <alpha-value>)',
+              800: 'rgb(var(--c-slate-800) / <alpha-value>)',
+              700: 'rgb(var(--c-slate-700) / <alpha-value>)',
+              600: 'rgb(var(--c-slate-600) / <alpha-value>)'
+            },
+            cyan: {
+              200: 'rgb(var(--c-pri-200) / <alpha-value>)',
+              300: 'rgb(var(--c-pri-300) / <alpha-value>)',
+              400: 'rgb(var(--c-pri-400) / <alpha-value>)',
+              500: 'rgb(var(--c-pri-500) / <alpha-value>)',
+              600: 'rgb(var(--c-pri-600) / <alpha-value>)',
+              700: 'rgb(var(--c-pri-700) / <alpha-value>)',
+              800: 'rgb(var(--c-pri-800) / <alpha-value>)',
+              900: 'rgb(var(--c-pri-900) / <alpha-value>)',
+              950: 'rgb(var(--c-pri-950) / <alpha-value>)'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root, html[data-theme="navy"] {
+      --c-navy-950: 6 11 22; --c-navy-900: 14 23 42; --c-navy-850: 19 31 56;
+      --c-slate-950: 4 9 20; --c-slate-900: 15 23 42; --c-slate-850: 22 34 59;
+      --c-slate-800: 30 41 59; --c-slate-700: 51 65 85; --c-slate-600: 71 85 105;
+      --c-pri-200: 186 230 253; --c-pri-300: 125 211 252; --c-pri-400: 56 189 248;
+      --c-pri-500: 6 182 212; --c-pri-600: 2 132 199; --c-pri-700: 14 116 144;
+      --c-pri-800: 21 94 117; --c-pri-900: 22 78 99; --c-pri-950: 8 51 68;
+      --theme-pad-inner: #1e293b; --theme-pad-outer: #0e172a;
+      --theme-pad-act-inner: #1e3a5f; --theme-pad-act-outer: #0f2744;
+      --theme-beat1-bg: #10b981; --theme-beat1-border: #a7f3d0; --theme-beat1-glow: 16 185 129;
+    }
+    html[data-theme="sakura"] {
+      --c-navy-950: 19 9 16; --c-navy-900: 33 15 28; --c-navy-850: 43 21 37;
+      --c-slate-950: 15 6 13; --c-slate-900: 30 14 26; --c-slate-850: 45 21 39;
+      --c-slate-800: 54 27 46; --c-slate-700: 82 44 70; --c-slate-600: 109 62 94;
+      --c-pri-200: 252 231 243; --c-pri-300: 249 168 212; --c-pri-400: 244 114 182;
+      --c-pri-500: 236 72 153; --c-pri-600: 190 24 93; --c-pri-700: 157 23 77;
+      --c-pri-800: 131 24 67; --c-pri-900: 112 26 60; --c-pri-950: 74 14 38;
+      --theme-pad-inner: #381b30; --theme-pad-outer: #210f1c;
+      --theme-pad-act-inner: #592248; --theme-pad-act-outer: #2f1227;
+      --theme-beat1-bg: #10b981; --theme-beat1-border: #a7f3d0; --theme-beat1-glow: 16 185 129;
+    }
+    html[data-theme="mint"] {
+      --c-navy-950: 5 18 15; --c-navy-900: 11 32 27; --c-navy-850: 16 43 36;
+      --c-slate-950: 3 14 11; --c-slate-900: 10 29 24; --c-slate-850: 17 44 37;
+      --c-slate-800: 22 53 45; --c-slate-700: 38 82 70; --c-slate-600: 56 110 95;
+      --c-pri-200: 204 251 241; --c-pri-300: 153 246 228; --c-pri-400: 45 212 191;
+      --c-pri-500: 20 184 166; --c-pri-600: 15 118 110; --c-pri-700: 17 94 89;
+      --c-pri-800: 19 78 74; --c-pri-900: 19 68 64; --c-pri-950: 6 44 40;
+      --theme-pad-inner: #16382f; --theme-pad-outer: #0b201b;
+      --theme-pad-act-inner: #1d5245; --theme-pad-act-outer: #0f2e27;
+      --theme-beat1-bg: #f59e0b; --theme-beat1-border: #fde68a; --theme-beat1-glow: 245 158 11;
+    }
+    html[data-theme="amber"] {
+      --c-navy-950: 19 11 6; --c-navy-900: 34 21 11; --c-navy-850: 45 28 15;
+      --c-slate-950: 14 8 4; --c-slate-900: 30 18 10; --c-slate-850: 44 27 15;
+      --c-slate-800: 56 35 20; --c-slate-700: 84 54 32; --c-slate-600: 112 74 46;
+      --c-pri-200: 254 243 199; --c-pri-300: 253 230 138; --c-pri-400: 251 191 36;
+      --c-pri-500: 245 158 11; --c-pri-600: 180 83 9; --c-pri-700: 146 64 14;
+      --c-pri-800: 120 53 15; --c-pri-900: 99 44 13; --c-pri-950: 66 28 7;
+      --theme-pad-inner: #3a2414; --theme-pad-outer: #22150b;
+      --theme-pad-act-inner: #593518; --theme-pad-act-outer: #301c0d;
+      --theme-beat1-bg: #10b981; --theme-beat1-border: #a7f3d0; --theme-beat1-glow: 16 185 129;
+    }
+    html[data-theme="lavender"] {
+      --c-navy-950: 12 8 23; --c-navy-900: 23 16 42; --c-navy-850: 32 23 56;
+      --c-slate-950: 9 5 18; --c-slate-900: 21 14 38; --c-slate-850: 31 22 55;
+      --c-slate-800: 41 29 71; --c-slate-700: 65 48 107; --c-slate-600: 90 69 140;
+      --c-pri-200: 237 233 254; --c-pri-300: 221 214 254; --c-pri-400: 167 139 250;
+      --c-pri-500: 139 92 246; --c-pri-600: 109 40 217; --c-pri-700: 91 33 182;
+      --c-pri-800: 76 29 149; --c-pri-900: 62 24 122; --c-pri-950: 40 14 82;
+      --theme-pad-inner: #2a1e4a; --theme-pad-outer: #17102a;
+      --theme-pad-act-inner: #3f2b70; --theme-pad-act-outer: #21153d;
+      --theme-beat1-bg: #10b981; --theme-beat1-border: #a7f3d0; --theme-beat1-glow: 16 185 129;
+    }
+
+    html, body { overscroll-behavior-y: none; overflow-x: clip; }
+    body {
+      background-color: rgb(var(--c-navy-950));
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    input { user-select: text !important; -webkit-user-select: text !important; }
+    input[type="range"] { accent-color: rgb(var(--c-pri-500)); }
+
+    .navy-card {
+      background: rgb(var(--c-navy-900));
+      border: 1px solid rgb(var(--c-pri-400) / 0.22);
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+    }
+    .navy-card-alt {
+      background: rgb(var(--c-navy-850));
+      border: 1px solid rgb(var(--c-pri-400) / 0.16);
+    }
+    .glow-emerald { box-shadow: 0 0 15px rgba(16, 185, 129, 0.35); }
+    .glow-amber { box-shadow: 0 0 15px rgba(245, 158, 11, 0.35); }
+    .safe-top-pad { padding-top: max(calc(env(safe-area-inset-top, 0px) + 10px), 14px); }
+
+    .beat-dot { transition: background-color 0.04s ease-out, border-color 0.04s ease-out, box-shadow 0.04s ease-out; }
+    .beat-dot.active {
+      background-color: rgb(var(--c-pri-500)) !important;
+      border-color: rgb(var(--c-pri-200)) !important;
+      color: rgb(var(--c-navy-950)) !important;
+      box-shadow: 0 0 18px rgb(var(--c-pri-500)), inset 0 0 8px rgba(255,255,255,0.45) !important;
+    }
+    .beat-dot.accent-active {
+      background-color: var(--theme-beat1-bg) !important;
+      border-color: var(--theme-beat1-border) !important;
+      color: rgb(var(--c-navy-950)) !important;
+      box-shadow: 0 0 22px var(--theme-beat1-bg), inset 0 0 10px rgba(255,255,255,0.5) !important;
+    }
+    .beat-dot.gap-muted-active {
+      background-color: rgba(245, 158, 11, 0.16) !important;
+      border-color: rgba(251, 191, 36, 0.65) !important;
+      color: #fde68a !important;
+    }
+
+    .tap-pad {
+      background: radial-gradient(circle, var(--theme-pad-inner) 0%, var(--theme-pad-outer) 100%);
+      border: 2px solid rgb(var(--c-pri-400) / 0.35);
+      touch-action: none;
+      transition: border-color 0.06s ease, box-shadow 0.06s ease;
+    }
+    .tap-pad:active, .tap-pad.flash-active {
+      border-color: rgb(var(--c-pri-400));
+      box-shadow: inset 0 0 28px rgb(var(--c-pri-400) / 0.32), 0 0 16px rgb(var(--c-pri-500) / 0.28);
+      background: radial-gradient(circle, var(--theme-pad-act-inner) 0%, var(--theme-pad-act-outer) 100%);
+    }
+    .hold-sound-pressing {
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.8), 0 0 18px rgba(56,189,248,0.5) !important;
+    }
+
+    #proMetroMainCard {
+      --pm-pend-opacity: 0.88; --pm-led-opacity: 1;
+      --pm-dial-a1: 0.72; --pm-dial-a2: 0.80; --pm-dial-a3: 0.88;
+    }
+    .pro-metro-dial {
+      touch-action: none; cursor: grab;
+      background: radial-gradient(circle at 50% 45%,
+        rgb(var(--c-navy-850) / var(--pm-dial-a1)) 0%,
+        rgb(var(--c-navy-900) / var(--pm-dial-a2)) 72%,
+        rgb(var(--c-navy-950) / var(--pm-dial-a3)) 100%);
+      backdrop-filter: blur(1.5px); -webkit-backdrop-filter: blur(1.5px);
+      box-shadow: 0 8px 26px rgba(0,0,0,0.55), inset 0 0 20px rgb(var(--c-pri-500) / 0.16);
+    }
+    .pro-metro-dial.dial-dragging {
+      cursor: grabbing;
+      box-shadow: 0 0 24px rgb(var(--c-pri-500) / 0.42), inset 0 0 26px rgb(var(--c-pri-400) / 0.26);
+    }
+    #pmPendulumBgLayer { opacity: var(--pm-pend-opacity); transition: opacity 0.15s ease; }
+    #pmPendulumBgLayer.pendulum-hidden { opacity: 0 !important; }
+    #proMetroLedRow { opacity: var(--pm-led-opacity); }
+    #pmPendulumArmGroup { transform-origin: 150px 232px; will-change: transform; }
+    .pm-pend-glow-pri { filter: drop-shadow(0 0 8px rgb(var(--c-pri-400) / 0.78)) drop-shadow(0 0 18px rgb(var(--c-pri-500) / 0.45)); }
+    .pm-pend-glow-accent { filter: drop-shadow(0 0 11px var(--theme-beat1-bg)) drop-shadow(0 0 24px rgb(var(--theme-beat1-glow) / 0.75)) !important; }
+    .pm-pend-glow-gap { filter: drop-shadow(0 0 9px rgba(251,191,36,0.75)) drop-shadow(0 0 18px rgba(245,158,11,0.45)) !important; }
+
+    .pm-crossfade-slider {
+      -webkit-appearance: none; appearance: none; height: 10px; border-radius: 999px;
+      background: linear-gradient(90deg, rgb(var(--c-pri-400) / 0.85) 0%, rgba(148,163,184,0.38) 50%, rgba(16,185,129,0.88) 100%);
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .pm-crossfade-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%;
+      background: #fff; border: 2.5px solid rgb(var(--c-navy-950)); cursor: pointer;
+    }
+
+    #judgeScreenFlash {
+      position: fixed; inset: 0; pointer-events: none; z-index: 85; opacity: 0;
+      --flash-alpha: 0.85; --flash-god-alpha: 0.98;
+    }
+    #judgeScreenFlash.is-pass {
+      animation: flashPass 620ms cubic-bezier(0.16,1,0.3,1) forwards;
+      box-shadow: inset 0 0 0 6px rgba(52,211,153,0.88), inset 0 0 76px rgba(16,185,129,0.42);
+      background: radial-gradient(circle at 50% 35%, rgba(52,211,153,0.20), transparent 66%);
+    }
+    #judgeScreenFlash.is-pass-god {
+      animation: flashPassGod 840ms cubic-bezier(0.16,1,0.3,1) forwards;
+      box-shadow: inset 0 0 0 8px rgba(251,191,36,0.95), inset 0 0 100px rgba(45,212,191,0.48);
+      background: radial-gradient(circle at 50% 35%, rgba(251,191,36,0.26), rgba(16,185,129,0.14) 45%, transparent 72%);
+    }
+    #judgeScreenFlash.is-slow {
+      animation: flashSlow 420ms ease-out forwards;
+      background: linear-gradient(to top, rgba(244,63,94,0.18), transparent 40%);
+    }
+    #judgeScreenFlash.is-fast {
+      animation: flashFast 380ms ease-out forwards;
+      background: linear-gradient(to bottom, rgba(251,191,36,0.18), transparent 38%);
+    }
+    .judge-pass-burst { animation: cardPassBurst 680ms cubic-bezier(0.18,0.9,0.25,1) forwards; }
+    .judge-slow-dim { animation: cardSlowDim 460ms ease-out forwards; }
+    .judge-fast-dim { animation: cardFastDim 420ms ease-out forwards; }
+    @keyframes flashPass { 0%{opacity:0} 18%{opacity:var(--flash-alpha,0.85)} 100%{opacity:0} }
+    @keyframes flashPassGod { 0%{opacity:0} 20%{opacity:var(--flash-god-alpha,0.98)} 100%{opacity:0} }
+    @keyframes flashSlow { 0%{opacity:0} 25%{opacity:var(--flash-alpha,0.42)} 100%{opacity:0} }
+    @keyframes flashFast { 0%{opacity:0} 22%{opacity:var(--flash-alpha,0.45)} 100%{opacity:0} }
+    @keyframes cardPassBurst {
+      0%,100% { transform: scale(1); filter: brightness(1); }
+      24% { transform: scale(1.06); filter: brightness(1.4); box-shadow: 0 0 28px rgba(52,211,153,0.9); }
+    }
+    @keyframes cardSlowDim { 0%,100%{transform:translateY(0)} 35%{transform:translateY(3px) scale(0.97)} }
+    @keyframes cardFastDim { 0%,100%{transform:translateX(0)} 25%{transform:translateX(3px)} 55%{transform:translateX(-3px)} }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-start antialiased">
+  <div id="judgeScreenFlash" aria-hidden="true"></div>
+
+  <div class="w-full max-w-[480px] min-h-screen flex flex-col px-3 pb-12 safe-top-pad space-y-2">
+    <header class="navy-card rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/30 to-emerald-500/20 border border-cyan-400/50 flex items-center justify-center text-xl shadow-md shrink-0">🥢</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-[15px] font-black text-white tracking-tight truncate">スティックカウント1</h1>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono border border-cyan-500/35 shrink-0">v1.0</span>
+          </div>
+          <p class="text-[10px] text-slate-400 font-medium truncate">Tempo Game &amp; Pro Metronome</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="masterAudioBtn" onclick="toggleMasterAudio()" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 glow-emerald transition">
+          <span id="masterAudioIcon">🔊</span><span id="masterAudioText">音ON</span>
+        </button>
+        <button type="button" onclick="openGrowthModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/40 flex items-center justify-center text-sm" title="成長ログ">📈</button>
+        <button type="button" onclick="openModal('settingsModal')" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 flex items-center justify-center text-sm" title="設定">⚙️</button>
+      </div>
+    </header>
+
+    <nav class="navy-card rounded-2xl p-1.5 grid grid-cols-2 gap-1.5">
+      <button type="button" id="mainTabGame" onclick="switchMainTab('game')" class="py-2.5 px-3 rounded-xl text-xs font-black transition bg-emerald-600 text-white border border-emerald-400/70 shadow-md flex items-center justify-center gap-1.5">
+        <span>🎮</span><span>ゲーム・カウント</span>
+      </button>
+      <button type="button" id="mainTabMetro" onclick="switchMainTab('metro')" class="py-2.5 px-3 rounded-xl text-xs font-black transition bg-slate-900/80 text-slate-300 border border-slate-800 hover:text-white flex items-center justify-center gap-1.5">
+        <span>⏱️</span><span>プロ・メトロノーム</span>
+      </button>
+    </nav>
+
+    <main id="viewGame" class="space-y-2">
+      <div class="navy-card-alt rounded-xl p-1 grid grid-cols-4 gap-1">
+        <button type="button" id="subTab-pitari" onclick="switchGameSub('pitari')" class="py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-600 text-white border border-emerald-400/60">🎯 ピタリ</button>
+        <button type="button" id="subTab-normal" onclick="switchGameSub('normal')" class="py-1.5 rounded-lg text-[11px] font-extrabold bg-slate-900/80 text-slate-300 border border-slate-800">🥁 5打移行</button>
+        <button type="button" id="subTab-combo" onclick="switchGameSub('combo')" class="py-1.5 rounded-lg text-[11px] font-extrabold bg-slate-900/80 text-slate-300 border border-slate-800">🔥 コンボ</button>
+        <button type="button" id="subTab-test" onclick="switchGameSub('test')" class="py-1.5 rounded-lg text-[11px] font-extrabold bg-slate-900/80 text-slate-300 border border-slate-800">🎲 テスト</button>
+      </div>
+
+      <section id="gameTargetCard" class="navy-card rounded-2xl p-3 space-y-2 border border-cyan-500/35">
+        <div class="flex items-center justify-between gap-1.5">
+          <div class="flex items-center gap-1 flex-wrap">
+            <button type="button" onclick="applyQuickPresetBpm(90)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[10.5px] font-extrabold">90</button>
+            <button type="button" onclick="applyQuickPresetBpm(120)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 text-[10.5px] font-extrabold">120</button>
+            <button type="button" onclick="applyQuickPresetBpm(150)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[10.5px] font-extrabold">150</button>
+            <button type="button" onclick="pickRandomTargetBpm()" class="px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/45 text-[10.5px] font-extrabold">🎲 お題BPM</button>
+          </div>
+          <button type="button" id="bpmLockBtn" onclick="toggleBpmLock()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-600 text-[11px] font-extrabold shrink-0 transition">🔓 自由変更</button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 bg-slate-900/90 rounded-xl px-2.5 py-2 border border-slate-800">
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="adjustBPM(-5)" class="w-9 h-9 rounded-xl bg-slate-800 text-cyan-300 font-extrabold text-xs border border-slate-700 active:scale-95">-5</button>
+            <button type="button" onclick="adjustBPM(-1)" class="w-9 h-9 rounded-xl bg-slate-800 text-cyan-300 font-extrabold text-xs border border-slate-700 active:scale-95">-1</button>
+          </div>
+          <div class="text-center">
+            <div class="flex items-baseline justify-center gap-1">
+              <span id="gameTargetBpm" class="text-4xl font-black font-mono text-white leading-none">120</span>
+              <span class="text-[10px] font-bold text-cyan-400">BPM</span>
+            </div>
+            <span class="text-[10px] text-slate-400 font-bold">合格幅: ±<strong id="gameTolText" class="text-emerald-400">3</strong> BPM</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="adjustBPM(1)" class="w-9 h-9 rounded-xl bg-slate-800 text-cyan-300 font-extrabold text-xs border border-slate-700 active:scale-95">+1</button>
+            <button type="button" onclick="adjustBPM(5)" class="w-9 h-9 rounded-xl bg-slate-800 text-cyan-300 font-extrabold text-xs border border-slate-700 active:scale-95">+5</button>
+          </div>
+        </div>
+
+        <input type="range" id="gameBpmSlider" min="40" max="240" value="120" oninput="setTargetBPM(this.value)" class="w-full h-2 bg-slate-800 rounded-lg cursor-pointer">
+      </section>
+
+      <section id="panelPitari" class="navy-card rounded-2xl p-3 space-y-2.5 border border-emerald-500/35">
+        <div class="bg-gradient-to-r from-emerald-950/80 via-slate-900 to-cyan-950/80 border border-emerald-400/45 rounded-xl px-2.5 py-2 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[11px] font-black text-emerald-300">🎮 体内時計ピタリ当てゲーム！</div>
+            <p class="text-[10px] text-slate-200 leading-snug mt-0.5">目標BPMをイメージして下のパッド（またはマイク）で<strong>「1・2・3・4！」</strong></p>
+          </div>
+          <div class="px-2.5 py-1 rounded-xl bg-slate-950/90 border border-amber-400/50 text-center shrink-0">
+            <span class="text-[8.5px] font-extrabold text-amber-200 block leading-none">COMBO</span>
+            <span id="gameComboNum" class="text-sm font-mono font-black text-amber-300">0</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">
+          <button type="button" id="tokkunSlowBtn"
+            onpointerdown="startTokkunSoundHold(event,'slow')" onpointerup="endTokkunSoundHold(event,'slow')"
+            onpointerleave="cancelTokkunSoundHold('slow')" onpointercancel="cancelTokkunSoundHold('slow')"
+            oncontextmenu="event.preventDefault();return false;"
+            class="bg-rose-950/55 hover:bg-rose-900/60 border border-rose-500/45 rounded-xl py-1.5 px-1 transition">
+            <div class="font-extrabold text-rose-300">🐢 遅い</div>
+            <div id="tokkunSlowSoundLabel" class="text-[10px] font-bold text-rose-200/90 truncate mt-0.5">① 低ブザー</div>
+            <div class="font-mono font-black text-base text-white mt-0.5"><span id="tokkunSlowCount">0</span><span class="text-[9px] text-slate-400 font-normal ml-1">🔊試聴</span></div>
+          </button>
+
+          <button type="button" id="tokkunPassBtn"
+            onpointerdown="startTokkunSoundHold(event,'pass')" onpointerup="endTokkunSoundHold(event,'pass')"
+            onpointerleave="cancelTokkunSoundHold('pass')" onpointercancel="cancelTokkunSoundHold('pass')"
+            oncontextmenu="event.preventDefault();return false;"
+            class="bg-emerald-950/65 hover:bg-emerald-900/70 border-2 border-emerald-400/65 rounded-xl py-1.5 px-1 transition shadow-md">
+            <div class="font-extrabold text-emerald-300">⭕ 適正</div>
+            <div id="tokkunPassSoundLabel" class="text-[10px] font-bold text-emerald-200/95 truncate mt-0.5">① ピンポン</div>
+            <div class="font-mono font-black text-base text-white mt-0.5"><span id="tokkunPassCount">0</span><span class="text-[9px] text-slate-300 font-normal ml-1">🔊試聴</span></div>
+          </button>
+
+          <button type="button" id="tokkunFastBtn"
+            onpointerdown="startTokkunSoundHold(event,'fast')" onpointerup="endTokkunSoundHold(event,'fast')"
+            onpointerleave="cancelTokkunSoundHold('fast')" onpointercancel="cancelTokkunSoundHold('fast')"
+            oncontextmenu="event.preventDefault();return false;"
+            class="bg-amber-950/55 hover:bg-amber-900/60 border border-amber-500/45 rounded-xl py-1.5 px-1 transition">
+            <div class="font-extrabold text-amber-300">⚡ 早い</div>
+            <div id="tokkunFastSoundLabel" class="text-[10px] font-bold text-amber-200/90 truncate mt-0.5">① 高ブザー</div>
+            <div class="font-mono font-black text-base text-white mt-0.5"><span id="tokkunFastCount">0</span><span class="text-[9px] text-slate-400 font-normal ml-1">🔊試聴</span></div>
+          </button>
+        </div>
+        <div class="flex items-center justify-between text-[10px] text-slate-400 font-bold pt-0.5">
+          <span>💡 タップで試聴 ／ <span class="text-cyan-300">長押しで音切替（各5種）</span></span>
+          <button type="button" onclick="switchMainTab('metro')" class="text-cyan-300 hover:underline font-extrabold">⏱️ 今のBPMでメトロへ ↗</button>
+        </div>
+      </section>
+
+      <section id="panelNormal" class="hidden navy-card rounded-2xl p-3 space-y-2 border border-cyan-500/30">
+        <div class="flex items-center justify-between gap-1 flex-wrap">
+          <span class="text-[11px] font-extrabold text-cyan-300">🎵 拍子:</span>
+          <div class="flex flex-wrap gap-1">
+            <button type="button" onclick="setBeatType('4拍')" id="beatBadge-4拍" class="px-2 py-0.5 text-[10px] font-bold rounded bg-cyan-500 text-white">4/4</button>
+            <button type="button" onclick="setBeatType('3拍')" id="beatBadge-3拍" class="px-2 py-0.5 text-[10px] font-bold rounded bg-slate-800 text-slate-400">3/4</button>
+            <button type="button" onclick="setBeatType('2拍')" id="beatBadge-2拍" class="px-2 py-0.5 text-[10px] font-bold rounded bg-slate-800 text-slate-400">2/4</button>
+            <button type="button" onclick="setBeatType('6/8拍子')" id="beatBadge-6/8拍子" class="px-2 py-0.5 text-[10px] font-bold rounded bg-slate-800 text-slate-400">6/8</button>
+            <button type="button" onclick="setBeatType('5拍')" id="beatBadge-5拍" class="px-2 py-0.5 text-[10px] font-bold rounded bg-slate-800 text-slate-400">5/4</button>
+            <button type="button" onclick="setBeatType('7拍')" id="beatBadge-7拍" class="px-2 py-0.5 text-[10px] font-bold rounded bg-slate-800 text-slate-400">7/4</button>
+            <button type="button" onclick="setBeatType('シャッフル')" id="beatBadge-シャッフル" class="px-2 py-0.5 text-[10px] font-bold rounded bg-slate-800 text-slate-400">シャッフル</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="panelCombo" class="hidden navy-card rounded-2xl p-3 space-y-2 border border-amber-500/35 text-center">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold text-amber-300">🔥 集中連続合格ドリル</span>
+          <div class="flex gap-1">
+            <button type="button" onclick="setFocusTarget(3)" id="streakTarget-3" class="px-2 py-1 text-xs font-bold rounded bg-slate-800 text-slate-400">3連続</button>
+            <button type="button" onclick="setFocusTarget(5)" id="streakTarget-5" class="px-2 py-1 text-xs font-extrabold rounded bg-amber-500 text-slate-950">5連続</button>
+            <button type="button" onclick="setFocusTarget(10)" id="streakTarget-10" class="px-2 py-1 text-xs font-bold rounded bg-slate-800 text-slate-400">10連続</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between px-2">
+          <span id="streakCounterText" class="text-3xl font-black font-mono text-amber-400">0 / 5</span>
+          <div class="text-right text-[11px] text-slate-300 font-bold">
+            最高記録: <strong id="bestStreakDisplay" class="text-white font-mono">0</strong> 連続
+            <button type="button" onclick="resetFocusStreak()" class="ml-2 text-slate-400 underline">リセット</button>
+          </div>
+        </div>
+        <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden p-0.5 border border-slate-700">
+          <div id="streakProgressBar" class="bg-gradient-to-r from-amber-500 to-rose-500 h-full rounded-full transition-all duration-300" style="width:0%"></div>
+        </div>
+      </section>
+
+      <section id="panelTest" class="hidden space-y-2">
+        <div class="navy-card rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-slate-300">🎲 4打連続ステップテスト</span>
+            <div class="flex gap-1 bg-slate-900 p-0.5 rounded-lg border border-slate-800 text-[10px] font-bold">
+              <button type="button" onclick="setTestQuestionCount(5)" id="testQBtn-5" class="px-2 py-0.5 rounded bg-cyan-600 text-white">5問</button>
+              <button type="button" onclick="setTestQuestionCount(10)" id="testQBtn-10" class="px-2 py-0.5 rounded text-slate-400">10問</button>
+              <button type="button" onclick="setTestQuestionCount(15)" id="testQBtn-15" class="px-2 py-0.5 rounded text-slate-400">15問</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
+            <button type="button" onclick="setTestMode('randomBpm')" id="testModeBtn-randomBpm" class="p-2 rounded-xl border border-cyan-500/50 bg-cyan-950/60 text-cyan-300">🎲 ランダム</button>
+            <button type="button" onclick="setTestMode('classic')" id="testModeBtn-classic" class="p-2 rounded-xl border border-slate-800 bg-slate-900 text-slate-400">🎯 定番テンポ</button>
+            <button type="button" onclick="setTestMode('customRange')" id="testModeBtn-customRange" class="p-2 rounded-xl border border-slate-800 bg-slate-900 text-slate-400">⚙️ 範囲指定</button>
+          </div>
+          <div id="customRangeInputs" class="hidden flex items-center justify-between gap-2 pt-1 text-xs">
+            <span class="text-slate-400 font-bold">範囲:</span>
+            <input type="number" id="customMinBpm" value="90" min="40" max="220" class="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-center font-mono text-white">
+            <span>〜</span>
+            <input type="number" id="customMaxBpm" value="160" min="45" max="240" class="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-center font-mono text-white">
+            <button type="button" onclick="startTestDrill()" class="px-2.5 py-1 bg-cyan-600 text-white rounded-lg font-bold">開始</button>
+          </div>
+        </div>
+
+        <div id="testQuestionCard" class="navy-card rounded-2xl p-3 space-y-1.5 text-center">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span id="testProgressBadge" class="text-xs font-mono font-bold text-cyan-400 bg-cyan-950 px-2 py-0.5 rounded border border-cyan-800">STEP 1 / 5</span>
+              <span id="testTimerBadge" class="text-xs font-mono font-bold text-amber-300 bg-slate-900 px-2 py-0.5 rounded border border-slate-700">⏱ 00:00.0</span>
+            </div>
+            <button type="button" onclick="startTestDrill()" class="px-2.5 py-1 bg-slate-800 text-slate-200 font-bold rounded-lg text-[11px] border border-slate-700">最初から 🔄</button>
+          </div>
+          <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
+            <div id="testStepBar" class="bg-gradient-to-r from-cyan-500 to-emerald-400 h-full w-0 transition-all duration-300"></div>
+          </div>
+          <div id="testQuestionLabel" class="text-xs font-bold text-slate-300 pt-0.5">課題テンポ</div>
+          <div id="testBpmDisplay" class="text-3xl font-black font-mono text-cyan-400">目標 120 BPM</div>
+        </div>
+
+        <div id="testScorecard" class="hidden navy-card rounded-2xl p-3.5 space-y-2.5 border-2 border-cyan-500/50">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <div>
+              <div class="text-[10px] font-bold text-cyan-400">🏁 テスト完了！</div>
+              <h3 class="text-sm font-black text-white">時間×正解率 総合評価</h3>
+            </div>
+            <div id="testRankBadge" class="px-3 py-1 rounded-xl bg-amber-400 text-slate-950 font-black text-sm font-mono">RANK S</div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-center">
+            <div class="bg-slate-900/90 border border-emerald-500/30 p-2 rounded-xl">
+              <span class="text-[10px] font-bold text-slate-400">正解率</span>
+              <div id="testPassRate" class="text-xl font-black text-emerald-400 font-mono">100%</div>
+              <div id="testPassSub" class="text-[10px] text-slate-300">5 / 5 問合格</div>
+            </div>
+            <div class="bg-slate-900/90 border border-cyan-500/30 p-2 rounded-xl">
+              <span class="text-[10px] font-bold text-slate-400">タイム</span>
+              <div id="testTotalTime" class="text-xl font-black text-cyan-400 font-mono">00:15.0</div>
+              <div id="testAvgError" class="text-[10px] text-slate-300">平均誤差 ±1.2 BPM</div>
+            </div>
+          </div>
+          <div id="testEvalComment" class="bg-slate-900/85 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-200 leading-relaxed"></div>
+          <div id="testBreakdownList" class="max-h-40 overflow-y-auto space-y-1 text-xs"></div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="startTestDrill()" class="py-2.5 bg-cyan-600 text-white font-extrabold text-xs rounded-xl">🔄 もう一度</button>
+            <button type="button" onclick="retryMissedTestBpms()" class="py-2.5 bg-amber-500/20 text-amber-300 font-extrabold text-xs rounded-xl border border-amber-500/40">⚡ 不合格のみ再挑戦</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="sharedPadSection" class="space-y-2">
+        <div class="grid grid-cols-4 gap-2 px-0.5">
+          <div id="beatDot1" class="beat-dot h-10 rounded-xl bg-slate-800 border border-slate-700 flex flex-col items-center justify-center">
+            <span class="text-xs font-black text-slate-400">1</span><span id="dotBpm1" class="text-[9px] font-mono text-cyan-400 opacity-0">--</span>
+          </div>
+          <div id="beatDot2" class="beat-dot h-10 rounded-xl bg-slate-800 border border-slate-700 flex flex-col items-center justify-center">
+            <span class="text-xs font-black text-slate-400">2</span><span id="dotBpm2" class="text-[9px] font-mono text-cyan-400 opacity-0">--</span>
+          </div>
+          <div id="beatDot3" class="beat-dot h-10 rounded-xl bg-slate-800 border border-slate-700 flex flex-col items-center justify-center">
+            <span class="text-xs font-black text-slate-400">3</span><span id="dotBpm3" class="text-[9px] font-mono text-cyan-400 opacity-0">--</span>
+          </div>
+          <div id="beatDot4" class="beat-dot h-10 rounded-xl bg-slate-800 border border-slate-700 flex flex-col items-center justify-center">
+            <span class="text-xs font-black text-slate-400">4</span><span id="dotBpm4" class="text-[9px] font-mono text-cyan-400 opacity-0">--</span>
+          </div>
+        </div>
+
+        <div id="tapPad" onpointerdown="handleTap(event)" ontouchmove="if(event.cancelable)event.preventDefault()" class="tap-pad rounded-3xl px-4 py-3 text-center cursor-pointer flex flex-col items-center justify-center h-[170px] relative overflow-hidden shadow-2xl">
+          <div id="padInitialView" class="space-y-1 pointer-events-none">
+            <div class="w-11 h-11 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mx-auto text-xl">🥢</div>
+            <p class="text-base font-black text-white">ここを4回叩く (TAP 1-2-3-4)</p>
+            <p id="padSubHint" class="text-[11px] text-slate-400">画面タップ・スティック／ギター打音マイク両対応</p>
+          </div>
+          <div id="padActiveView" class="hidden space-y-1 pointer-events-none">
+            <span id="liveCountNum" class="text-6xl font-black font-mono text-cyan-400 leading-none block">1</span>
+            <p id="liveInstantBpm" class="text-sm font-bold text-slate-300">測定中...</p>
+          </div>
+          <div id="padResultView" class="hidden space-y-1 pointer-events-none">
+            <div id="padResultBadge" class="inline-block px-3 py-0.5 rounded-lg text-xs font-black text-white bg-emerald-500">⭕ 適正！</div>
+            <div class="flex items-baseline justify-center gap-1 leading-none">
+              <span id="padResultBpm" class="text-5xl font-black font-mono text-white">120.0</span>
+              <span class="text-xs font-bold text-slate-400">BPM</span>
+            </div>
+            <p id="padResultDiff" class="text-xs font-bold text-emerald-400">+0.0 BPM 誤差</p>
+          </div>
+        </div>
+
+        <div class="navy-card rounded-xl px-3 py-2 space-y-1.5">
+          <div class="flex items-center justify-between gap-1 text-xs">
+            <div class="flex items-center gap-1 min-w-0">
+              <span class="font-extrabold text-slate-200 shrink-0">🎤 打音</span>
+              <div class="inline-flex bg-slate-950/90 p-0.5 rounded-lg border border-slate-700 text-[10px] font-extrabold">
+                <button type="button" id="quickMicModeStickBtn" onclick="setMicInstrument('stick')" class="px-1.5 py-0.5 rounded-md bg-cyan-600 text-white">🥢 スティック</button>
+                <button type="button" id="quickMicModeGuitarBtn" onclick="setMicInstrument('guitar')" class="px-1.5 py-0.5 rounded-md text-slate-400">🎸 ギター/手拍子</button>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" id="quickMicCalibBtn" onclick="autoCalibrateMic()" class="px-2 py-1 rounded-lg bg-purple-600/30 border border-purple-500/40 text-purple-200 font-bold text-[10px]">4打調整</button>
+              <button type="button" id="quickMicToggleBtn" onclick="toggleMicDetection()" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-800 text-slate-400 border border-slate-700">● OFF</button>
+            </div>
+          </div>
+          <div id="quickMicMeterRow" class="hidden flex items-center gap-2">
+            <div class="relative flex-1 bg-slate-900 h-2 rounded-full overflow-hidden border border-slate-800">
+              <div id="quickMicLevelBar" class="bg-cyan-400 h-full w-0"></div>
+              <div id="quickMicThreshMarker" class="absolute top-0 bottom-0 w-0.5 bg-amber-400" style="left:15%"></div>
+            </div>
+            <span class="text-[10px] text-slate-400 shrink-0">感度:<strong id="quickMicThreshVal" class="text-cyan-400 font-mono">15</strong></span>
+            <input type="range" id="quickMicSlider" min="4" max="75" value="15" oninput="setMicThreshold(this.value)" class="w-20">
+          </div>
+        </div>
+
+        <div id="statusBanner" class="text-center py-2 px-3 rounded-xl bg-slate-900/85 border border-slate-800 text-xs font-bold text-cyan-400 min-h-[40px] flex items-center justify-center">
+          目標BPMをイメージして 1・2・3・4 と4回刻んでください
+        </div>
+
+        <div id="metroControlsCard" class="hidden navy-card rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-300">
+            <span>🔄 5打目メトロノーム自動移行:</span>
+            <select id="autoMetroModeSelect" onchange="appState.autoMetroMode=this.value;saveState();" class="bg-slate-800 text-cyan-400 border border-slate-700 rounded-lg px-2 py-1 font-bold text-xs">
+              <option value="always">常時ON (5打目〜)</option>
+              <option value="passOnly">合格時のみ</option>
+              <option value="off">OFF</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-1 text-[10px] font-extrabold pt-1 border-t border-slate-800">
+            <button type="button" id="gfPredBtn-weight" onclick="setFifthPredMode('weight')" class="py-1 px-1.5 rounded-lg bg-slate-800 text-slate-400 border border-slate-700">① 後半重視 (2→4)</button>
+            <button type="button" id="gfPredBtn-trend" onclick="setFifthPredMode('trend')" class="py-1 px-1.5 rounded-lg bg-cyan-600 text-white border border-cyan-400">② 加速度予測 (勢い)</button>
+            <button type="button" id="gfAfterBtn-blend" onclick="setSixthAfterMode('blend')" class="py-1 px-1.5 rounded-lg bg-slate-800 text-slate-400 border border-slate-700">6打目〜目標BPM合流</button>
+            <button type="button" id="gfAfterBtn-keep" onclick="setSixthAfterMode('keep')" class="py-1 px-1.5 rounded-lg bg-cyan-600 text-white border border-cyan-400">6打目〜実測BPM維持</button>
+          </div>
+          <div class="pt-1 border-t border-slate-800 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-bold text-slate-300">⚡ 5打目の入り補正: <strong id="fifthAdvBadge" class="text-cyan-300 font-mono">82ms前倒し</strong></span>
+              <div class="flex gap-1">
+                <button type="button" onclick="nudgeFifthAdv(8)" class="px-2 py-0.5 rounded-lg bg-slate-800 text-cyan-300 border border-slate-700 font-extrabold text-[10px]">◀ 早く</button>
+                <button type="button" onclick="nudgeFifthAdv(-8)" class="px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 font-extrabold text-[10px]">遅く ▶</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-[10px] font-extrabold">
+              <button type="button" onclick="setFifthAdv(82)" class="py-1 px-2 rounded-lg bg-cyan-600/25 text-cyan-200 border border-cyan-500/45">🔊 本体/有線 (82ms)</button>
+              <button type="button" onclick="setFifthAdv(195)" class="py-1 px-2 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">🎧 Bluetooth (195ms)</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" id="standaloneMetroBtn" onclick="toggleStandaloneMetronome()" class="py-2 rounded-xl font-bold text-xs bg-slate-800 text-slate-200 border border-slate-700">▶️ 基準クリック単体</button>
+            <button type="button" onclick="stopMetronomeAndReset()" class="py-2 rounded-xl font-bold text-xs bg-rose-500/20 text-rose-300 border border-rose-500/40">⏹ 停止 / リセット</button>
+          </div>
+        </div>
+
+        <div id="intervalMonitorSection" class="navy-card rounded-2xl p-2.5 space-y-2 border border-cyan-500/30">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-black text-slate-200">📊 区間データ解剖</span>
+              <span id="imStabilityBadge" class="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">ブレ --ms</span>
+            </div>
+            <button type="button" onclick="openGrowthModal()" class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/45 text-[10px] font-extrabold">
+              📈 成長ログ (<span id="imTodayCountBadge" class="font-mono">0回</span>)
+            </button>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5 text-center">
+            <div class="bg-slate-950/85 border border-slate-800 rounded-xl py-1.5 px-1">
+              <div class="text-[9px] font-bold text-slate-400">① 1→2打</div>
+              <div id="imBpm1" class="text-xs font-black font-mono text-white mt-0.5">--</div>
+              <div id="imMs1" class="text-[9px] font-mono text-cyan-400">-- ms</div>
+            </div>
+            <div class="bg-slate-950/85 border border-slate-800 rounded-xl py-1.5 px-1">
+              <div class="text-[9px] font-bold text-slate-400">② 2→3打</div>
+              <div id="imBpm2" class="text-xs font-black font-mono text-white mt-0.5">--</div>
+              <div id="imMs2" class="text-[9px] font-mono text-cyan-400">-- ms</div>
+            </div>
+            <div class="bg-slate-950/85 border border-slate-800 rounded-xl py-1.5 px-1">
+              <div class="text-[9px] font-bold text-slate-400">③ 3→4打</div>
+              <div id="imBpm3" class="text-xs font-black font-mono text-white mt-0.5">--</div>
+              <div id="imMs3" class="text-[9px] font-mono text-cyan-400">-- ms</div>
+            </div>
+            <div class="bg-emerald-950/35 border border-emerald-500/45 rounded-xl py-1.5 px-1">
+              <div class="text-[9px] font-extrabold text-emerald-300">④ 4→5予測</div>
+              <div id="imBpm4" class="text-xs font-black font-mono text-emerald-200 mt-0.5">--</div>
+              <div id="imMs4" class="text-[9px] font-mono text-emerald-400">-- ms</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section id="viewMetro" class="hidden space-y-2.5">
+      <div id="proMetroMainCard" class="relative overflow-hidden navy-card rounded-2xl p-3.5 space-y-2.5 border-2 border-cyan-500/40 shadow-2xl">
+        <div id="pmPendulumBgLayer" aria-hidden="true" class="absolute inset-0 pointer-events-none select-none flex items-center justify-center">
+          <svg viewBox="0 0 300 265" preserveAspectRatio="xMidYMid meet" class="w-full h-full max-h-[340px]">
+            <defs>
+              <radialGradient id="pmPendAmbientGrad" cx="50%" cy="62%" r="52%">
+                <stop offset="0%" stop-color="rgb(var(--c-pri-500))" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="rgb(var(--c-navy-950))" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="pmPendRodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                <stop offset="40%" stop-color="rgb(var(--c-pri-300))" stop-opacity="0.90" />
+                <stop offset="100%" stop-color="rgb(var(--c-pri-500))" stop-opacity="0.45" />
+              </linearGradient>
+            </defs>
+            <circle cx="150" cy="145" r="118" fill="url(#pmPendAmbientGrad)" />
+            <circle id="pmPendulumPulseHalo" cx="150" cy="138" r="105" fill="rgb(var(--c-pri-400))" opacity="0.04" />
+            <path d="M 62 72 A 168 168 0 0 1 238 72" fill="none" stroke="rgb(var(--c-pri-400))" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="3 7" />
+            <polygon points="150,16 226,244 74,244" fill="none" stroke="rgb(var(--c-pri-400))" stroke-opacity="0.24" stroke-width="2" stroke-linejoin="round" />
+            <line x1="150" y1="34" x2="150" y2="226" stroke="rgb(var(--c-pri-300))" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="2 8" />
+            <line x1="56" y1="244" x2="244" y2="244" stroke="rgb(var(--c-pri-400))" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round" />
+            <circle id="pmPendApexLeft" cx="68" cy="76" r="4.5" fill="rgb(var(--c-pri-300))" opacity="0.15" />
+            <circle id="pmPendApexRight" cx="232" cy="76" r="4.5" fill="rgb(var(--c-pri-300))" opacity="0.15" />
+            <g id="pmPendulumArmGroup" class="pm-pend-glow-pri" style="transform:rotate(0deg)">
+              <line x1="150" y1="238" x2="150" y2="24" stroke="url(#pmPendRodGrad)" stroke-width="3.6" stroke-linecap="round" />
+              <circle id="pmPendulumTipOrb" cx="150" cy="26" r="5.5" fill="#ffffff" stroke="rgb(var(--c-pri-300))" stroke-width="2.2" />
+              <g id="pmPendulumWeightGroup" transform="translate(0,30)">
+                <polygon id="pmPendulumWeightBody" points="137,54 163,54 159,74 141,74" fill="rgb(var(--c-pri-400))" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.5" />
+              </g>
+            </g>
+            <circle cx="150" cy="232" r="7" fill="rgb(var(--c-navy-900))" stroke="rgb(var(--c-pri-400))" stroke-width="2.4" />
+          </svg>
+        </div>
+
+        <div class="relative z-10 flex items-center justify-between gap-1">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="px-2 py-0.5 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-[11px] font-black">⏱️ PRO METRO</span>
+            <span id="pmStateSummaryPill" class="text-[11px] font-mono font-extrabold text-slate-300 truncate">4/4 • ♩4分 • ∞連続</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" id="pmPendulumToggleBtn" onclick="toggleProMetroPendulum()" class="px-2 py-1 rounded-lg bg-cyan-500/20 text-cyan-200 border border-cyan-400/50 text-[10.5px] font-extrabold">🕰️ 振り子ON</button>
+            <button type="button" id="pmVisualOnlyBtn" onclick="toggleProMetroVisualOnly()" class="px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 text-[10.5px] font-extrabold">🔊 音＋光</button>
+          </div>
+        </div>
+
+        <div id="proMetroLedRow" class="relative z-10 grid grid-cols-4 gap-1.5"></div>
+
+        <div class="relative z-10 flex items-center justify-center gap-2.5 py-0.5">
+          <div class="flex flex-col gap-1.5">
+            <button type="button" onclick="adjustBPM(-5)" class="w-11 h-10 rounded-xl bg-slate-800 text-cyan-300 font-mono font-black text-xs border border-slate-700">-5</button>
+            <button type="button" onclick="adjustBPM(-1)" class="w-11 h-10 rounded-xl bg-slate-800 text-cyan-300 font-mono font-black text-sm border border-slate-700">-1</button>
+          </div>
+
+          <div id="proMetroDialWrap" class="pro-metro-dial relative w-[164px] h-[164px] rounded-full border-2 border-cyan-500/45 flex items-center justify-center shrink-0 select-none">
+            <svg viewBox="0 0 160 160" class="w-full h-full pointer-events-none">
+              <circle cx="80" cy="80" r="68" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="8" />
+              <circle id="proMetroDialArc" cx="80" cy="80" r="68" fill="none" stroke="rgb(var(--c-pri-400))" stroke-width="7" stroke-linecap="round" transform="rotate(-90 80 80)" stroke-dasharray="427.26" stroke-dashoffset="256" />
+              <g id="proMetroDialThumbGroup" transform="rotate(0 80 80)">
+                <circle cx="80" cy="12" r="7.5" fill="rgb(var(--c-pri-300))" stroke="#ffffff" stroke-width="2" />
+              </g>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
+              <span id="pmTempoMarking" class="text-[9.5px] font-mono font-extrabold text-cyan-300/90">ALLEGRO</span>
+              <span id="proMetroBpmValue" class="text-5xl font-black font-mono text-white leading-none">120</span>
+              <span class="text-[9.5px] font-extrabold text-slate-400 mt-1">BPM ↻ 回転調整</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <button type="button" onclick="adjustBPM(5)" class="w-11 h-10 rounded-xl bg-slate-800 text-cyan-300 font-mono font-black text-xs border border-slate-700">+5</button>
+            <button type="button" onclick="adjustBPM(1)" class="w-11 h-10 rounded-xl bg-slate-800 text-cyan-300 font-mono font-black text-sm border border-slate-700">+1</button>
+          </div>
+        </div>
+
+        <div class="relative z-10 px-1">
+          <input type="range" id="proMetroBpmSlider" min="40" max="240" value="120" oninput="setTargetBPM(this.value)" class="w-full h-2 bg-slate-800 rounded-lg cursor-pointer">
+        </div>
+
+        <div class="relative z-10 grid grid-cols-5 gap-2">
+          <button type="button" id="proMetroPlayBtn" onclick="toggleProMetronomePlay()" class="col-span-3 py-3.5 px-3 rounded-2xl bg-gradient-to-r from-cyan-600 to-teal-500 text-white font-black text-sm shadow-lg border border-cyan-300/50 flex items-center justify-center gap-1.5">
+            <span id="proMetroPlayIcon">▶️</span><span id="proMetroPlayLabel">メトロノーム再生</span>
+          </button>
+          <button type="button" id="proMetroTapBtn" onpointerdown="handleProMetroTapTempo(event)" class="col-span-2 py-3.5 px-2 rounded-2xl bg-slate-800 text-amber-300 border-2 border-amber-400/50 font-black text-xs shadow-md flex flex-col items-center justify-center leading-tight">
+            <span id="proMetroTapMainLbl">🥢 TAP TEMPO</span>
+            <span id="proMetroTapSub" class="text-[9.5px] font-mono font-bold text-slate-300 mt-0.5">連打で計測</span>
+          </button>
+        </div>
+
+        <div class="relative z-10 flex items-center justify-between gap-1.5 pt-0.5 text-[11px] font-extrabold">
+          <div class="flex gap-1">
+            <button type="button" onclick="applyQuickPresetBpm(90)" class="px-2.5 py-1.5 rounded-xl bg-slate-900 text-slate-300 border border-slate-700">90</button>
+            <button type="button" onclick="applyQuickPresetBpm(120)" class="px-2.5 py-1.5 rounded-xl bg-slate-900 text-cyan-300 border border-slate-700">120</button>
+            <button type="button" onclick="applyQuickPresetBpm(150)" class="px-2.5 py-1.5 rounded-xl bg-slate-900 text-slate-300 border border-slate-700">150</button>
+          </div>
+          <button type="button" onclick="switchMainTab('game')" class="px-3 py-1.5 rounded-xl bg-emerald-600/25 text-emerald-200 border border-emerald-400/45">🎮 今のBPMでゲームへ</button>
+        </div>
+      </div>
+
+      <div class="navy-card rounded-2xl p-3 space-y-2 border border-cyan-500/30">
+        <div class="flex items-center justify-between text-[11px]">
+          <button type="button" onclick="setVisualCrossfade(0)" class="font-extrabold text-cyan-300">🕰️ 振り子強め</button>
+          <button type="button" onclick="setVisualCrossfade(50)" id="pmCrossfadeStateBadge" class="px-2 py-0.5 rounded-full bg-slate-800 text-[10px] font-mono font-extrabold text-slate-200 border border-slate-700">⚖️ 共存 50:50</button>
+          <button type="button" onclick="setVisualCrossfade(100)" class="font-extrabold text-emerald-300">点滅強め 💡</button>
+        </div>
+        <input type="range" id="pmVisualCrossfadeSlider" min="0" max="100" value="50" oninput="setVisualCrossfade(this.value)" class="pm-crossfade-slider w-full">
+      </div>
+
+      <div class="navy-card rounded-2xl p-3 space-y-2 border border-emerald-500/35">
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" id="pmCountInToggleBtn" onclick="toggleMetroCountIn()" class="flex-1 py-2 px-2.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 text-xs font-black">
+            🥢 <span id="pmCountInToggleLbl">4打カウント起動: OFF</span>
+          </button>
+          <button type="button" id="pmMiniMicToggleBtn" onclick="toggleMicDetection()" class="py-2 px-2.5 rounded-xl bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-extrabold">🎤 マイクOFF</button>
+        </div>
+        <div class="flex items-center justify-between text-[11px] pt-1 border-t border-slate-800">
+          <div class="flex items-center gap-1.5">
+            <span class="text-amber-300 font-extrabold">🔁 反復完走:</span>
+            <span id="pmSessionRepBadge" class="px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-200 border border-amber-400/45 font-mono font-black text-xs">0周</span>
+            <span id="pmTodayRepSummary" class="text-[10px] font-mono text-slate-400">今日 0周</span>
+          </div>
+          <button type="button" onclick="sessionMetroReps=0;syncMetroUI();" class="px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 text-[10px] font-bold">周回リセット</button>
+        </div>
+      </div>
+
+      <div id="proMetroBarProgressCard" class="navy-card rounded-2xl p-3 border border-cyan-500/35 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="pmGapStatusBadge" class="text-xs font-black text-cyan-300 truncate">⏸ 待機中（再生で小節カウント表示）</span>
+          <span id="pmBarCounterText" class="text-xs font-mono font-black px-2 py-0.5 rounded-lg bg-slate-800 text-white border border-slate-700 shrink-0">BAR --</span>
+        </div>
+        <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden border border-slate-800">
+          <div id="pmGapProgressBar" class="bg-gradient-to-r from-cyan-500 to-emerald-400 h-full w-0 transition-all duration-100"></div>
+        </div>
+      </div>
+
+      <div class="navy-card rounded-2xl p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold text-cyan-300">🎵 拍子 ＆ 1拍目アクセント</span>
+          <button type="button" id="proMetroAccentBtn" onclick="appState.metroAccentOn=!appState.metroAccentOn;renderProMetroLeds();syncMetroUI();saveState();" class="px-2.5 py-1 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 text-[11px] font-black">🔔 1拍目アクセント ON</button>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5 text-[11px] font-extrabold">
+          <button type="button" id="pmBeatBtn-4拍" onclick="setBeatType('4拍')" class="py-2 rounded-xl bg-cyan-600 text-white border border-cyan-400">4/4 (4拍)</button>
+          <button type="button" id="pmBeatBtn-3拍" onclick="setBeatType('3拍')" class="py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700">3/4 (3拍)</button>
+          <button type="button" id="pmBeatBtn-2拍" onclick="setBeatType('2拍')" class="py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700">2/4 (2拍)</button>
+          <button type="button" id="pmBeatBtn-6/8拍子" onclick="setBeatType('6/8拍子')" class="py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700">6/8 (6拍)</button>
+          <button type="button" id="pmBeatBtn-5拍" onclick="setBeatType('5拍')" class="py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700">5/4 (5拍)</button>
+          <button type="button" id="pmBeatBtn-7拍" onclick="setBeatType('7拍')" class="py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700">7/4 (7拍)</button>
+          <button type="button" id="pmBeatBtn-シャッフル" onclick="setBeatType('シャッフル')" class="col-span-2 py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700">シャッフル (Shuffle)</button>
+        </div>
+      </div>
+
+      <div class="navy-card rounded-2xl p-3 space-y-2">
+        <span class="text-xs font-extrabold text-cyan-300 block">♬ サブディビジョン（リズム細分化）</span>
+        <div class="grid grid-cols-5 gap-1 text-[11px] font-extrabold">
+          <button type="button" id="pmSubBtn-quarter" onclick="setSubdiv('quarter')" class="py-2 rounded-xl bg-cyan-600 text-white border border-cyan-400">♩ 4分</button>
+          <button type="button" id="pmSubBtn-eighth" onclick="setSubdiv('eighth')" class="py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700">♫ 8分</button>
+          <button type="button" id="pmSubBtn-triplet" onclick="setSubdiv('triplet')" class="py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700">3連符</button>
+          <button type="button" id="pmSubBtn-sixteenth" onclick="setSubdiv('sixteenth')" class="py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700">♬ 16分</button>
+          <button type="button" id="pmSubBtn-offbeat" onclick="setSubdiv('offbeat')" class="py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700">裏拍(＆)</button>
+        </div>
+      </div>
+
+      <div class="navy-card rounded-2xl p-3 space-y-2 border border-amber-500/30">
+        <span class="text-xs font-extrabold text-amber-300 block">🔇 ギャップ・クリック（無音小節トレーニング）</span>
+        <div class="grid grid-cols-3 gap-1.5 text-[11px] font-extrabold">
+          <button type="button" id="pmGapBtn-off" onclick="setGapMode('off')" class="py-2 rounded-xl bg-cyan-600 text-white border border-cyan-400">OFF (通常)</button>
+          <button type="button" id="pmGapBtn-3-1" onclick="setGapMode('3-1')" class="py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700">3ON ➔ 1無音</button>
+          <button type="button" id="pmGapBtn-2-2" onclick="setGapMode('2-2')" class="py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700">2ON ➔ 2無音</button>
+          <button type="button" id="pmGapBtn-7-1" onclick="setGapMode('7-1')" class="py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700">7ON ➔ 1無音</button>
+          <button type="button" id="pmGapBtn-1-1" onclick="setGapMode('1-1')" class="col-span-2 py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700">1小節ON ➔ 1小節無音</button>
+        </div>
+      </div>
+
+      <div class="navy-card rounded-2xl p-3 space-y-2 border border-emerald-500/30">
+        <span class="text-xs font-extrabold text-emerald-300 block">⏹ オートストップ（完走で周回＋1）</span>
+        <div class="grid grid-cols-6 gap-1 text-[11px] font-extrabold">
+          <button type="button" id="pmStopBtn-0" onclick="setAutoStop(0)" class="py-2 rounded-xl bg-emerald-600 text-white border border-emerald-400">∞連続</button>
+          <button type="button" id="pmStopBtn-1" onclick="setAutoStop(1)" class="py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700">1小節</button>
+          <button type="button" id="pmStopBtn-2" onclick="setAutoStop(2)" class="py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700">2小節</button>
+          <button type="button" id="pmStopBtn-4" onclick="setAutoStop(4)" class="py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700">4小節</button>
+          <button type="button" id="pmStopBtn-8" onclick="setAutoStop(8)" class="py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700">8小節</button>
+          <button type="button" id="pmStopBtn-16" onclick="setAutoStop(16)" class="py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700">16小節</button>
+        </div>
+      </div>
+
+      <div class="navy-card rounded-2xl p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <span class="font-extrabold text-slate-200 shrink-0">🔊 音色 ＆ 音量</span>
+          <select id="pmClickSoundSelect" onchange="setClickSound(this.value)" class="flex-1 bg-slate-900 text-white font-bold px-2.5 py-1.5 rounded-xl border border-slate-700 text-[11px]">
+            <option value="pro_hp">🎧 Pro Headphone (貫通)</option>
+            <option value="rim_bell">🔔 Rim &amp; Bell (高音)</option>
+            <option value="stick">🥢 Stick (スティック)</option>
+            <option value="cowbell">🐄 Cowbell (カウベル)</option>
+            <option value="woodblock">🪵 Woodblock (木音)</option>
+            <option value="digital">⚡ Digital (電子音)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <input type="range" id="pmVolSlider" min="10" max="400" value="240" oninput="setClickVolume(this.value)" class="flex-1">
+          <span id="pmVolDisplay" class="text-xs font-mono font-black text-amber-300 w-12 text-right">240%</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="settingsModal" onclick="if(event.target===this)closeModal('settingsModal')" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="navy-card w-full max-w-md max-h-[88dvh] rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-3.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-white">⚙️ スティックカウント1 設定</h3>
+        <button type="button" onclick="closeModal('settingsModal')" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold">閉じる</button>
+      </div>
+      <div class="p-4 space-y-3.5 overflow-y-auto text-xs">
+        <div class="navy-card-alt p-3 rounded-2xl space-y-2">
+          <div class="font-extrabold text-cyan-300">🎨 カラーテーマ（5色着せ替え）</div>
+          <div class="grid grid-cols-5 gap-1.5 text-[10px] font-extrabold">
+            <button type="button" onclick="setTheme('navy')" class="py-2 rounded-xl bg-[#0e172a] text-sky-300 border border-sky-400/50">ネイビー</button>
+            <button type="button" onclick="setTheme('sakura')" class="py-2 rounded-xl bg-[#210f1c] text-pink-200 border border-pink-400/40">サクラ</button>
+            <button type="button" onclick="setTheme('mint')" class="py-2 rounded-xl bg-[#0b201b] text-teal-200 border border-teal-400/40">ミント</button>
+            <button type="button" onclick="setTheme('amber')" class="py-2 rounded-xl bg-[#22150b] text-amber-200 border border-amber-400/40">アンバー</button>
+            <button type="button" onclick="setTheme('lavender')" class="py-2 rounded-xl bg-[#17102a] text-violet-200 border border-violet-400/40">ラベンダー</button>
+          </div>
+        </div>
+
+        <div class="navy-card-alt p-3 rounded-2xl space-y-2">
+          <div class="flex justify-between font-bold">
+            <span class="text-slate-200">🎯 合格許容誤差</span>
+            <span id="toleranceDisplay" class="text-cyan-400 font-mono font-extrabold">±3 BPM</span>
+          </div>
+          <input type="range" id="toleranceSlider" min="1" max="10" value="3" oninput="setTolerance(this.value)" class="w-full">
+        </div>
+
+        <div class="navy-card-alt p-3 rounded-2xl space-y-2">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="font-extrabold text-amber-300">🎧 ヘッドフォン爆音貫通ブースト</div>
+              <p class="text-[10px] text-slate-400">生ドラムに負けない2.65kHz帯域を増幅します</p>
+            </div>
+            <button type="button" id="hpBoostBtn" onclick="toggleHpBoost()" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs">● ON</button>
+          </div>
+          <button type="button" onclick="testClick4()" class="w-full py-2 rounded-xl bg-cyan-600 text-white font-extrabold text-xs">🔊 クリック音4連打で試聴</button>
+        </div>
+
+        <div class="navy-card-alt p-3 rounded-2xl flex items-center justify-between">
+          <div>
+            <div class="font-extrabold text-emerald-300">🔊 1〜4打カウント時の電子音</div>
+            <p class="text-[10px] text-slate-400">スティック音と重ならないよう標準はOFF</p>
+          </div>
+          <button type="button" id="tapSoundToggleBtn" onclick="appState.countTapSound=!appState.countTapSound;syncSettingsUI();saveState();" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 border border-slate-700 font-extrabold text-[11px]">OFF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="countGrowthModal" onclick="if(event.target===this)closeModal('countGrowthModal')" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="navy-card w-full max-w-md max-h-[88dvh] rounded-3xl flex flex-col overflow-hidden shadow-2xl border-2 border-emerald-500/45">
+      <div class="p-3.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+        <h3 class="text-xs font-extrabold text-white">📈 カウント成長カルテ ＆ 反復完走ログ</h3>
+        <button type="button" onclick="closeModal('countGrowthModal')" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold">閉じる</button>
+      </div>
+      <div class="p-3.5 space-y-3 overflow-y-auto text-xs">
+        <div class="grid grid-cols-4 gap-1.5 text-center">
+          <div class="navy-card-alt p-2 rounded-xl"><div class="text-[9px] text-amber-300 font-bold">今日の回数</div><div id="cgTodayTotal" class="text-base font-black font-mono text-white">0回</div></div>
+          <div class="navy-card-alt p-2 rounded-xl"><div class="text-[9px] text-emerald-300 font-bold">直近合格率</div><div id="cgPassRate" class="text-base font-black font-mono text-emerald-300">--%</div></div>
+          <div class="navy-card-alt p-2 rounded-xl"><div class="text-[9px] text-cyan-300 font-bold">平均ブレ</div><div id="cgAvgJitter" class="text-base font-black font-mono text-cyan-200">--ms</div></div>
+          <div class="navy-card-alt p-2 rounded-xl"><div class="text-[9px] text-purple-300 font-bold">完走累計</div><div id="cgTotalReps" class="text-base font-black font-mono text-purple-200">0周</div></div>
+        </div>
+        <div class="navy-card-alt p-3 rounded-2xl space-y-1">
+          <div class="font-extrabold text-amber-300 text-[11px]">🥢 3区間バランス診断</div>
+          <div id="cgHabitDiagnosis" class="text-[11px] text-slate-200 leading-relaxed">4打カウントを繰り返すと、走り／タメの傾向がここに表示されます。</div>
+        </div>
+        <div class="navy-card-alt p-3 rounded-2xl space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-slate-200 text-[11px]">🕒 直近のカウント履歴</span>
+            <button type="button" onclick="clearGrowthLogs()" class="px-2 py-1 rounded-lg bg-rose-950/70 text-rose-300 border border-rose-500/35 font-bold text-[10px]">履歴消去</button>
+          </div>
+          <div id="cgRecentLogsList" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="micDiagModal" onclick="if(event.target===this)closeModal('micDiagModal')" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="navy-card w-full max-w-sm rounded-3xl p-5 space-y-3.5 border-2 border-amber-500/55">
+      <div class="w-12 h-12 rounded-full bg-amber-500/20 text-2xl flex items-center justify-center mx-auto border border-amber-500/35">🎤</div>
+      <h3 class="text-base font-black text-white text-center">マイクをONにする手順（iPhone / PC）</h3>
+      <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3 space-y-2 text-xs text-slate-200 leading-relaxed">
+        <p>① チャット内の画面で開いている場合は、画面右下の<strong>コンパスマーク（Safari）</strong>を押してSafari本体で開きます。</p>
+        <p>② iPhoneの<strong>「設定（歯車）」➔「アプリ」➔「Safari」➔「マイク」</strong>を<strong>「許可」</strong>にします。</p>
+        <p>③ 下の<strong>「ページを再読み込み」</strong>を押してから、もう一度マイクのスイッチを押してください。</p>
+      </div>
+      <div class="space-y-2">
+        <button type="button" onclick="location.reload()" class="w-full py-3 bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-black rounded-2xl text-xs shadow-lg">🔄 ページを再読み込みして再試行</button>
+        <button type="button" onclick="closeModal('micDiagModal')" class="w-full py-2 text-xs font-bold text-slate-400 hover:text-white">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="appToastBanner" class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-[100] bg-slate-900/95 border border-cyan-500/50 text-white px-4 py-2.5 rounded-2xl shadow-2xl text-xs font-extrabold max-w-xs w-[88%] text-center pointer-events-none"></div>
+
+  <script>
+    const STORAGE_KEY = 'stick_count_1_v1_state';
+    const ALL_BEATS = ['4拍', '3拍', '2拍', '6/8拍子', '5拍', '7拍', 'シャッフル'];
+    const GAP_PRESETS = {
+      'off': { onBars: 0, offBars: 0, label: 'OFF (通常)' },
+      '3-1': { onBars: 3, offBars: 1, label: '3小節ON ➔ 1無音' },
+      '2-2': { onBars: 2, offBars: 2, label: '2小節ON ➔ 2無音' },
+      '7-1': { onBars: 7, offBars: 1, label: '7小節ON ➔ 1無音' },
+      '1-1': { onBars: 1, offBars: 1, label: '1小節ON ➔ 1無音' }
+    };
+    const AUTO_STOPS = [0, 1, 2, 4, 8, 16];
+    const MIC_PROFILES = {
+      stick:  { hpFreq: 880, hpQ: 0.72, p1Freq: 2850, p1Q: 0.95, p1Gain: 12.0, p2Freq: 1800, p2Q: 1.0,  p2Gain: 0.0, minMs: 215, defTh: 15 },
+      guitar: { hpFreq: 115, hpQ: 0.70, p1Freq: 250,  p1Q: 0.90, p1Gain: 8.5,  p2Freq: 1650, p2Q: 0.85, p2Gain: 9.5, minMs: 235, defTh: 16 }
+    };
+    const TOKKUN_SOUNDS = {
+      slow: [
+        { num: '①', name: '低ブザー', muteMs: 680 }, { num: '②', name: '短ブッ', muteMs: 360 },
+        { num: '③', name: '長ブーー', muteMs: 920 }, { num: '④', name: 'へなちょこ', muteMs: 820 }, { num: '⑤', name: '残念ダウン', muteMs: 880 }
+      ],
+      pass: [
+        { num: '①', name: 'ピンポン', muteMs: 780 }, { num: '②', name: '短ピコン♪', muteMs: 360 },
+        { num: '③', name: '長チャイム', muteMs: 920 }, { num: '④', name: 'コイン音', muteMs: 650 }, { num: '⑤', name: '大正解ベル', muteMs: 920 }
+      ],
+      fast: [
+        { num: '①', name: '高ブザー', muteMs: 640 }, { num: '②', name: '短ビッ！', muteMs: 340 },
+        { num: '③', name: '長ピーー', muteMs: 880 }, { num: '④', name: 'バネ跳ね', muteMs: 780 }, { num: '⑤', name: '警告アラーム', muteMs: 820 }
+      ]
+    };
+
+    let appState = {
+      mainTab: 'game', gameSub: 'pitari', targetBpm: 120, targetBpmLocked: false, beatType: '4拍',
+      masterAudio: true, clickSound: 'pro_hp', clickVolume: 2.4, headphoneBoost: true, countTapSound: false,
+      tolerance: 3, tokkunSoundIdx: { slow: 0, pass: 0, fast: 0 }, autoMetroMode: 'always',
+      fifthPredMode: 'trend', sixthAfterMode: 'keep', fifthBeatAdvanceMs: 82, focusTarget: 5,
+      currentStreak: 0, bestStreak: 0, testMode: 'randomBpm', testQuestionCount: 5,
+      micInstrument: 'stick', micStickThreshold: 15, micGuitarThreshold: 16,
+      metroAccentOn: true, metroSubdivMode: 'quarter', metroGapMode: 'off', metroAutoStopBars: 0,
+      metroVisualOnly: false, metroVisualCrossfade: 50, metroPendulumOn: true, metroCountInMode: false,
+      colorTheme: 'navy', countLogs: [], repLogs: []
+    };
+
+    let audioCtx = null, pcmCache = {}, pcmSr = 0, tapTimes = [], pmTapTimes = [], pmCountInTimes = [];
+    let tokkunStats = { pass: 0, slow: 0, fast: 0 }, gameCombo = 0, sessionMetroReps = 0;
+    let isMetronomeRunning = false, metroIntervalId = null, metroNextAudioTime = 0, metroBeatCount = 0;
+    let metroSessionTok = 0, metroDynamicSec = null, metroTargetSec = null, metroBlendActive = false;
+    let metroVisualTimers = [], metroAutoStopTid = null, metroStoppingFinal = false, metroTimeline = [];
+    let pmPendulumRaf = null, pmPulseUntil = 0, pmLastAccent = false;
+    let testQuestions = [], testIdx = 0, testResults = [], testRunning = false, testAccumMs = 0, testSegPerf = 0, testRaf = null, testLock = false, testDone = false;
+    let isMicActive = false, micStream = null, micPollId = null, micNodes = null;
+    let micThreshold = 15, micArmed = true, micFloor = 2.0, lastMicHit = 0, micMuteUntil = 0;
+    let micCalibrating = false, micCalibPeaks = [], micPreCalibTh = 15;
+
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (_) {} }
+    function loadState() {
+      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) Object.assign(appState, JSON.parse(raw)); } catch (_) {}
+      micThreshold = appState.micInstrument === 'guitar' ? (appState.micGuitarThreshold || 16) : (appState.micStickThreshold || 15);
+    }
+    function getDayKey() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+    function showToast(msg) {
+      const el = document.getElementById('appToastBanner');
+      if (!el) return;
+      el.textContent = msg; el.classList.remove('hidden');
+      clearTimeout(el._tid); el._tid = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+    function openModal(id) { document.getElementById(id)?.classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
+    function initAudio() {
+      if (!audioCtx) { const Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) audioCtx = new Ctx(); }
+      if (audioCtx && audioCtx.state !== 'running') audioCtx.resume().catch(() => {});
+    }
+    document.addEventListener('pointerdown', initAudio, { passive: true });
+
+    function getClickBuffer(type, isAccent, boost) {
+      if (!audioCtx) return null;
+      const sr = audioCtx.sampleRate || 44100;
+      if (pcmSr !== sr) { pcmCache = {}; pcmSr = sr; }
+      const key = `${type}_${isAccent?1:0}_${boost?1:0}`;
+      if (pcmCache[key]) return pcmCache[key];
+      const dur = type === 'cowbell' ? 0.095 : 0.075, len = Math.floor(sr * dur);
+      const buf = audioCtx.createBuffer(1, len, sr), out = buf.getChannelData(0);
+      const drive = boost ? 2.65 : 1.35, norm = Math.tanh(drive), twoPi = Math.PI * 2;
+      let seed = isAccent ? 54321 : 13579;
+      for (let i = 0; i < len; i++) {
+        const t = i / sr; seed = (seed * 16807) % 2147483647;
+        const nz = (seed / 1073741823.5) - 1.0, snap = t < 0.016 ? Math.exp(-t / 0.0042) : 0;
+        let raw = 0;
+        if (type === 'pro_hp') {
+          const fm = isAccent ? 1760 : 1174.66, fi = fm * (1 + 0.30 * Math.exp(-t / 0.003));
+          const env = t < 0.014 ? 1 : Math.exp(-(t - 0.014) / 0.016);
+          raw = (0.86 * Math.sin(twoPi * fi * t) + 0.54 * Math.sin(twoPi * fm * 0.5 * t)) * env + 0.52 * Math.sin(twoPi * (isAccent ? 3150 : 2650) * t) * Math.exp(-t / 0.018) + 0.65 * nz * snap;
+        } else if (type === 'rim_bell') {
+          const f1 = isAccent ? 2349.3 : 1568, f2 = isAccent ? 3520 : 2349.3;
+          raw = (0.72 * Math.sin(twoPi * f1 * t) + 0.58 * Math.sin(twoPi * f2 * t)) * (t < 0.010 ? 1 : Math.exp(-(t - 0.010) / 0.019)) + 0.85 * nz * snap;
+        } else if (type === 'stick') {
+          raw = (0.78 * Math.sin(twoPi * (isAccent ? 3050 : 2620) * t) + 0.55 * Math.sin(twoPi * (isAccent ? 1620 : 1380) * t)) * Math.exp(-t / 0.014) + 0.60 * nz * snap;
+        } else if (type === 'cowbell') {
+          const f1 = isAccent ? 845 : 730, f2 = isAccent ? 562 : 488;
+          raw = ((Math.sin(twoPi*f1*t)>=0?0.55:-0.55) + (Math.sin(twoPi*f2*t)>=0?0.55:-0.55)) * (t < 0.012 ? 1 : Math.exp(-(t - 0.012) / 0.024)) + 0.45 * nz * snap;
+        } else if (type === 'woodblock') {
+          const f0 = (isAccent ? 1240 : 940) * (0.72 + 0.35 * Math.exp(-t / 0.012));
+          raw = (0.95 * Math.sin(twoPi * f0 * t) + 0.35 * Math.sin(twoPi * f0 * 2 * t)) * (t < 0.008 ? 1 : Math.exp(-(t - 0.008) / 0.015)) + 0.40 * nz * snap;
+        } else {
+          const f = isAccent ? 2200 : 1500;
+          raw = (0.85 * Math.sin(twoPi * f * t) + 0.35 * Math.sin(twoPi * f * 2 * t)) * (t < 0.015 ? 1 : Math.exp(-(t - 0.015) / 0.012)) + 0.35 * nz * snap;
+        }
+        out[i] = (Math.tanh(raw * drive) / norm) * 0.97;
+      }
+      pcmCache[key] = buf; return buf;
+    }
+
+    function scheduleClickAt(time, isAccent, isSub, customMul = null) {
+      if (!audioCtx || !appState.masterAudio) return;
+      const buf = getClickBuffer(appState.clickSound || 'pro_hp', !!isAccent, !!appState.headphoneBoost);
+      if (!buf) return;
+      const src = audioCtx.createBufferSource(), gain = audioCtx.createGain();
+      src.buffer = buf;
+      const uv = Math.max(0.1, Math.min(4.0, Number(appState.clickVolume) || 2.4));
+      const base = uv <= 2.4 ? (uv / 2.4) * 0.88 : 0.88 + ((uv - 2.4) / 1.6) * 0.10;
+      const mul = typeof customMul === 'number' ? customMul : (isSub ? 0.46 : 1.0);
+      const t0 = Math.max(audioCtx.currentTime, Number(time) || audioCtx.currentTime);
+      gain.gain.setValueAtTime(Math.min(0.98, Math.max(0.04, base * (appState.headphoneBoost ? 1 : 0.78) * mul)), t0);
+      src.connect(gain); gain.connect(audioCtx.destination); src.start(t0);
+    }
+
+    function playClickNow(isAccent = false) { initAudio(); if (!audioCtx || !appState.masterAudio) return; scheduleClickAt(audioCtx.currentTime + 0.004, isAccent, false); }
+    function testClick4() {
+      initAudio(); if (!audioCtx) return; appState.masterAudio = true; syncHeaderUI();
+      const step = 60 / Math.max(85, Math.min(155, appState.targetBpm || 120)), t0 = audioCtx.currentTime + 0.02;
+      scheduleClickAt(t0, true, false); for (let i = 1; i <= 3; i++) scheduleClickAt(t0 + step * i, false, false);
+    }
+
+    function playJudgeSound(kind) {
+      if (!appState.masterAudio) return; initAudio(); if (!audioCtx) return;
+      const idx = appState.tokkunSoundIdx[kind] || 0, preset = TOKKUN_SOUNDS[kind][idx] || { muteMs: 750 };
+      micMuteUntil = performance.now() + preset.muteMs;
+      const now = audioCtx.currentTime, master = audioCtx.createGain();
+      master.gain.setValueAtTime(Math.min(2.0, Math.max(0.4, (appState.clickVolume || 2.0) * 0.85)), now);
+      master.connect(audioCtx.destination);
+      const bell = (freq, st, dur, pk = 0.85) => {
+        const o1 = audioCtx.createOscillator(), o2 = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o1.type = 'sine'; o2.type = 'triangle'; o1.frequency.setValueAtTime(freq, st); o2.frequency.setValueAtTime(freq * 2, st);
+        g.gain.setValueAtTime(0.001, st); g.gain.linearRampToValueAtTime(pk, st + 0.01); g.gain.exponentialRampToValueAtTime(0.001, st + dur);
+        o1.connect(g); o2.connect(g); g.connect(master); o1.start(st); o2.start(st); o1.stop(st + dur + 0.02); o2.stop(st + dur + 0.02);
+      };
+      const lowBuzz = (st, dur, f1, f2) => {
+        const o = audioCtx.createOscillator(), flt = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(f1, st); o.frequency.linearRampToValueAtTime(f2, st + dur);
+        flt.type = 'lowpass'; flt.frequency.setValueAtTime(650, st);
+        g.gain.setValueAtTime(0.001, st); g.gain.linearRampToValueAtTime(0.85, st + 0.012); g.gain.exponentialRampToValueAtTime(0.001, st + dur);
+        o.connect(flt); flt.connect(g); g.connect(master); o.start(st); o.stop(st + dur + 0.02);
+      };
+      const highBuzz = (st, dur, f1, f2) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = 'square'; o.frequency.setValueAtTime(f1, st); o.frequency.linearRampToValueAtTime(f2, st + dur);
+        g.gain.setValueAtTime(0.001, st); g.gain.linearRampToValueAtTime(0.55, st + 0.008); g.gain.exponentialRampToValueAtTime(0.001, st + dur);
+        o.connect(g); g.connect(master); o.start(st); o.stop(st + dur + 0.02);
+      };
+      if (kind === 'pass') {
+        if (idx === 0) { bell(880, now, 0.22); bell(698.46, now + 0.16, 0.48); }
+        else if (idx === 1) { bell(1046.5, now, 0.07); bell(1567.98, now + 0.05, 0.13); }
+        else if (idx === 2) { [523.25,659.25,783.99,1046.5].forEach((f,i)=>bell(f, now+i*0.08, 0.52)); }
+        else if (idx === 3) { bell(987.77, now, 0.09); bell(1318.51, now + 0.075, 0.42); }
+        else { bell(880, now, 0.14); bell(698.46, now+0.11, 0.18); bell(1046.5, now+0.26, 0.15); bell(880, now+0.38, 0.4); }
+      } else if (kind === 'slow') {
+        if (idx === 0) { lowBuzz(now, 0.13, 138, 130); lowBuzz(now + 0.17, 0.32, 130, 112); }
+        else if (idx === 1) { lowBuzz(now, 0.12, 150, 108); }
+        else if (idx === 2) { lowBuzz(now, 0.65, 132, 98); }
+        else if (idx === 3) { lowBuzz(now, 0.60, 285, 88); }
+        else { lowBuzz(now, 0.13, 220, 212); lowBuzz(now+0.16, 0.13, 185, 178); lowBuzz(now+0.32, 0.38, 147, 118); }
+      } else {
+        if (idx === 0) { highBuzz(now, 0.11, 960, 990); highBuzz(now + 0.15, 0.26, 990, 1060); }
+        else if (idx === 1) { highBuzz(now, 0.11, 1180, 1320); }
+        else if (idx === 2) { highBuzz(now, 0.60, 1190, 1210); }
+        else if (idx === 3) { highBuzz(now, 0.50, 440, 1520); }
+        else { highBuzz(now, 0.11, 1397, 1397); highBuzz(now+0.12, 0.11, 1046, 1046); highBuzz(now+0.25, 0.11, 1397, 1397); highBuzz(now+0.37, 0.18, 1046, 1046); }
+      }
+    }
+
+    let holdState = { type: null, tid: null, iid: null, cycled: false };
+    function startTokkunSoundHold(e, type) {
+      initAudio(); cancelTokkunSoundHold(); holdState.type = type; holdState.cycled = false;
+      document.getElementById(type==='slow'?'tokkunSlowBtn':(type==='pass'?'tokkunPassBtn':'tokkunFastBtn'))?.classList.add('hold-sound-pressing');
+      const stepOnce = () => {
+        holdState.cycled = true; appState.tokkunSoundIdx[type] = ((appState.tokkunSoundIdx[type]||0)+1)%5;
+        saveState(); syncPitariUI(); playJudgeSound(type);
+        const p = TOKKUN_SOUNDS[type][appState.tokkunSoundIdx[type]]; showToast(`🔄 音切替：${p.num} ${p.name}`);
+      };
+      holdState.tid = setTimeout(() => { stepOnce(); holdState.iid = setInterval(stepOnce, 950); }, 380);
+    }
+    function endTokkunSoundHold(e, type) {
+      if (e) e.preventDefault(); if (!holdState.type) return;
+      const was = holdState.cycled; cancelTokkunSoundHold();
+      if (!was) { playJudgeSound(type); const p = TOKKUN_SOUNDS[type][appState.tokkunSoundIdx[type]||0]; showToast(`🔊 試聴：${p.num} ${p.name}（長押しで切替）`); }
+    }
+    function cancelTokkunSoundHold() {
+      clearTimeout(holdState.tid); clearInterval(holdState.iid);
+      ['tokkunSlowBtn','tokkunPassBtn','tokkunFastBtn'].forEach(id => document.getElementById(id)?.classList.remove('hold-sound-pressing'));
+      holdState.type = null;
+    }
+
+    function triggerProximityFlash(kind, absDiff) {
+      const ov = document.getElementById('judgeScreenFlash'); if (!ov) return;
+      const tol = Math.max(1, Number(appState.tolerance) || 3), isPass = kind === 'pass';
+      const intensity = isPass ? 0.60 + (1 - Math.min(1, absDiff / (tol + 0.5))) * 0.40 : 0.18 + (1 - Math.min(1, Math.max(0, absDiff - tol) / 12)) * 0.38;
+      ov.style.setProperty('--flash-alpha', intensity.toFixed(3));
+      ov.style.setProperty('--flash-god-alpha', Math.min(1, intensity + 0.12).toFixed(3));
+      ov.classList.remove('is-pass', 'is-pass-god', 'is-slow', 'is-fast'); void ov.offsetWidth;
+      ov.classList.add(isPass ? (absDiff <= 0.35 ? 'is-pass-god' : 'is-pass') : (kind === 'slow' ? 'is-slow' : 'is-fast'));
+      if (appState.gameSub === 'pitari') {
+        const map = { pass:['tokkunPassBtn','judge-pass-burst'], slow:['tokkunSlowBtn','judge-slow-dim'], fast:['tokkunFastBtn','judge-fast-dim'] };
+        const [cid, cls] = map[kind], card = document.getElementById(cid);
+        if (card) { card.classList.remove('judge-pass-burst','judge-slow-dim','judge-fast-dim'); void card.offsetWidth; card.classList.add(cls); }
+      }
+    }
+
+    function handleTap(e, fromMic = false, exactPerf = null) {
+      if (e && e.cancelable) e.preventDefault(); initAudio();
+      if (appState.mainTab === 'metro') { if (appState.metroCountInMode && !isMetronomeRunning) handleMetroCountInHit(fromMic, exactPerf); return; }
+      if (appState.gameSub === 'test' && (testLock || testDone)) return;
+      const now = typeof exactPerf === 'number' ? exactPerf : performance.now();
+      const pad = document.getElementById('tapPad');
+      if (pad) { pad.classList.add('flash-active'); setTimeout(() => pad.classList.remove('flash-active'), 80); }
+      if (isMetronomeRunning) {
+        stopMetronome(); tapTimes = [];
+        if (!fromMic && isMicActive) { resetDots(); showPadView('initial'); setStatus('🎤 クリック停止・マイク再待機中！スティックで1打目から入れます', 'text-emerald-400'); return; }
+      }
+      if (appState.gameSub === 'test' && !testRunning && testIdx === 0 && tapTimes.length === 0) startTestTimer(now);
+      const expectedMs = 60000 / appState.targetBpm;
+      if (tapTimes.length === 0) {
+        tapTimes.push(now); if (appState.countTapSound && !fromMic && !isMicActive) playClickNow(true);
+        resetDots(); updateTapProgressUI(1, '--'); setStatus('1打目... 続けて 2・3・4！', 'text-cyan-400'); return;
+      }
+      const dt = now - tapTimes[tapTimes.length - 1];
+      if (dt < (fromMic ? (MIC_PROFILES[appState.micInstrument]?.minMs || 215) : 135)) return;
+      if (dt > Math.max(1250, Math.min(2600, expectedMs * 1.75))) {
+        tapTimes = [now]; if (appState.countTapSound && !fromMic && !isMicActive) playClickNow(true);
+        resetDots(); updateTapProgressUI(1, '--'); setStatus('🔄 間隔が空いたため今の打音を「1打目」にしました', 'text-amber-400'); return;
+      }
+      const instBpm = 60000 / dt;
+      if (instBpm > 255) { tapTimes = []; resetDots(); showPadView('initial'); setStatus('🔄 範囲外リセット！1打目から叩いてください', 'text-rose-400'); return; }
+      if (appState.countTapSound && !fromMic && !isMicActive) playClickNow(false);
+      tapTimes.push(now); const cnt = tapTimes.length; updateTapProgressUI(cnt, instBpm.toFixed(1));
+      if (cnt < 4) setStatus(`${cnt}打目 (${instBpm.toFixed(1)} BPM)... あと${4 - cnt}打`, 'text-cyan-400');
+      else evaluateFourthTap(now, fromMic);
+    }
+
+    function showPadView(which) {
+      document.getElementById('padInitialView')?.classList.toggle('hidden', which !== 'initial');
+      document.getElementById('padActiveView')?.classList.toggle('hidden', which !== 'active');
+      document.getElementById('padResultView')?.classList.toggle('hidden', which !== 'result');
+    }
+    function updateTapProgressUI(cnt, bpmStr) {
+      showPadView('active');
+      document.getElementById('liveCountNum').textContent = cnt;
+      document.getElementById('liveInstantBpm').textContent = bpmStr !== '--' ? `${bpmStr} BPM` : '測定中...';
+      document.getElementById(`beatDot${cnt}`)?.classList.add(cnt === 1 ? 'accent-active' : 'active');
+      const sub = document.getElementById(`dotBpm${cnt}`); if (sub) { sub.textContent = bpmStr; sub.style.opacity = '1'; }
+    }
+    function resetDots() {
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`beatDot${i}`)?.classList.remove('active', 'accent-active');
+        const sub = document.getElementById(`dotBpm${i}`); if (sub) { sub.textContent = '--'; sub.style.opacity = '0'; }
+      }
+      for (let i = 1; i <= getBeatsPerBar(); i++) document.getElementById(`pmLedDot${i}`)?.classList.remove('active', 'accent-active', 'gap-muted-active');
+    }
+
+    function recordAnatomyAndPredict(intervals, measuredBpm, diff, isPassed) {
+      const [d1, d2, d3] = intervals, targetMs = 60000 / appState.targetBpm;
+      let predMs = targetMs;
+      if (appState.fifthPredMode === 'trend') predMs = Math.max(d3 * 0.88, Math.min(d3 * 1.12, d3 + 0.38 * (d3 - d2)));
+      else if (appState.fifthPredMode === 'weight') predMs = 0.15 * d1 + 0.35 * d2 + 0.50 * d3;
+      const spread = Math.round(Math.max(d1, d2, d3) - Math.min(d1, d2, d3));
+      [['imBpm1','imMs1',d1],['imBpm2','imMs2',d2],['imBpm3','imMs3',d3],['imBpm4','imMs4',predMs]].forEach(([b,m,ms]) => {
+        document.getElementById(b).textContent = (60000 / ms).toFixed(1);
+        document.getElementById(m).textContent = `${Math.round(ms)} ms`;
+      });
+      document.getElementById('imStabilityBadge').textContent = `ブレ ${spread}ms`;
+      appState.countLogs.push({ t: Date.now(), day: getDayKey(), target: appState.targetBpm, bpm: Number(measuredBpm.toFixed(1)), diff: Number(diff.toFixed(1)), pass: isPassed?1:0, d1: Math.round(d1), d2: Math.round(d2), d3: Math.round(d3), jit: spread });
+      if (appState.countLogs.length > 300) appState.countLogs = appState.countLogs.slice(-300);
+      syncTodayMiniCount(); saveState();
+      return { firstGapSec: predMs / 1000, initialNextSec: appState.sixthAfterMode === 'keep' ? (0.2*d1+0.35*d2+0.45*d3)/1000 : ((predMs*0.5+targetMs*0.5)/1000), blend: appState.sixthAfterMode === 'blend' };
+    }
+
+    function evaluateFourthTap(nowPerf, fromMic) {
+      const intervals = [tapTimes[1]-tapTimes[0], tapTimes[2]-tapTimes[1], tapTimes[3]-tapTimes[2]];
+      tapTimes = [];
+      const measured = 60000 / ((intervals[0]+intervals[1]+intervals[2])/3);
+      const diff = measured - appState.targetBpm, absDiff = Math.abs(diff), isPassed = absDiff <= appState.tolerance;
+      const signStr = diff >= 0 ? `+${diff.toFixed(1)}` : diff.toFixed(1);
+      const kind = isPassed ? 'pass' : (diff < 0 ? 'slow' : 'fast');
+      showPadView('result');
+      document.getElementById('padResultBpm').textContent = measured.toFixed(1);
+      const diffEl = document.getElementById('padResultDiff');
+      diffEl.textContent = `${signStr} BPM 誤差`;
+      diffEl.className = `text-xs font-bold ${isPassed?'text-emerald-400':(diff>0?'text-amber-400':'text-rose-400')}`;
+      if (appState.gameSub === 'test') { handleTestStepResult(measured, diff, isPassed, nowPerf); return; }
+      const predInfo = recordAnatomyAndPredict(intervals, measured, diff, isPassed);
+      triggerProximityFlash(kind, absDiff);
+      const badge = document.getElementById('padResultBadge');
+      if (appState.gameSub === 'pitari') {
+        playJudgeSound(kind);
+        if (isPassed) {
+          tokkunStats.pass++; gameCombo++;
+          const rank = absDiff <= 0.35 ? '👑 神ピタリ賞！！' : (absDiff <= 1.0 ? '🎯 ジャストピタリ！' : '⭕ ナイス適正！');
+          const cTxt = gameCombo >= 2 ? ` 🔥${gameCombo}コンボ！` : '';
+          badge.textContent = `${rank}${cTxt}`;
+          badge.className = 'inline-block px-3 py-0.5 rounded-lg text-xs font-black text-slate-950 bg-gradient-to-r from-amber-300 via-emerald-300 to-cyan-300';
+          setStatus(`${rank}${cTxt} (${measured.toFixed(1)} BPM / ${signStr})`, 'text-emerald-400');
+        } else {
+          if (kind === 'slow') tokkunStats.slow++; else tokkunStats.fast++; gameCombo = 0;
+          const msg = absDiff <= appState.tolerance + 1.5 ? (diff<0?'🤏 おしい！あと少し速く':'🤏 おしい！あと少し落ち着いて') : (diff<0?'🐢 遅い！もう一歩軽快に':'⚡ 早い！少し重心を落として');
+          badge.textContent = msg; badge.className = `inline-block px-3 py-0.5 rounded-lg text-xs font-black text-white ${diff<0?'bg-rose-500':'bg-amber-500'}`;
+          setStatus(`${msg} (${measured.toFixed(1)} BPM / ${signStr})`, diff<0?'text-rose-400':'text-amber-400');
+        }
+        syncPitariUI(); return;
+      }
+      badge.textContent = isPassed ? '✅ PASS! 合格' : (diff>0?'⚡ FAST! 早い':'🐢 SLOW! 遅い');
+      badge.className = `inline-block px-3 py-0.5 rounded-lg text-xs font-black text-white ${isPassed?'bg-emerald-500':(diff>0?'bg-amber-500':'bg-rose-500')}`;
+      if (appState.gameSub === 'combo') {
+        if (isPassed) { appState.currentStreak++; if (appState.currentStreak > appState.bestStreak) appState.bestStreak = appState.currentStreak; saveState(); setStatus(appState.currentStreak>=appState.focusTarget?`🎉 ${appState.focusTarget}連続合格クリア！！`:`✅ 連続 ${appState.currentStreak} / ${appState.focusTarget} 合格！`, 'text-emerald-400'); }
+        else { appState.currentStreak = 0; setStatus(`${diff>0?'⚡ 早い':'🐢 遅い'} (${signStr}) — 連続カウントが0に戻りました`, 'text-rose-400'); }
+        syncComboUI();
+      } else {
+        setStatus(isPassed ? `✅ PASS (${measured.toFixed(1)} BPM) ➔ 5打目移行` : `${diff>0?'⚡ 早い':'🐢 遅い'} (${signStr} BPM)`, isPassed?'text-emerald-400':'text-amber-400');
+      }
+      if (appState.autoMetroMode === 'always' || (appState.autoMetroMode === 'passOnly' && isPassed)) {
+        const adv = appState.fifthBeatAdvanceMs ?? 82;
+        startFifthBeatMetronome(nowPerf - (fromMic ? adv : Math.min(48, Math.max(20, Math.round(adv * 0.38)))), predInfo);
+      }
+    }
+
+    function getBeatsPerBar() {
+      const b = appState.beatType;
+      return b==='2拍'?2 : b==='3拍'?3 : b==='5拍'?5 : b==='6/8拍子'?6 : b==='7拍'?7 : 4;
+    }
+    function getGapState(barIdx0) {
+      if (appState.mainTab !== 'metro') return { silent: false, cur: 0, tot: 0 };
+      const cfg = GAP_PRESETS[appState.metroGapMode]; if (!cfg || !cfg.onBars || !cfg.offBars) return { silent: false, cur: 0, tot: 0 };
+      const pos = barIdx0 % (cfg.onBars + cfg.offBars);
+      return pos < cfg.onBars ? { silent: false, cur: pos + 1, tot: cfg.onBars } : { silent: true, cur: pos - cfg.onBars + 1, tot: cfg.offBars };
+    }
+    function scheduleBeatClicks(t, stepSec, isAccent) {
+      if (!appState.masterAudio || (appState.mainTab === 'metro' && appState.metroVisualOnly)) return;
+      const mode = appState.mainTab === 'metro' ? appState.metroSubdivMode : 'quarter', shuf = appState.beatType === 'シャッフル';
+      if (mode === 'offbeat') { scheduleClickAt(t + stepSec * (shuf ? 2/3 : 0.5), false, true, 0.88); return; }
+      scheduleClickAt(t, isAccent, false);
+      if (mode === 'eighth' || shuf) scheduleClickAt(t + stepSec * (shuf ? 2/3 : 0.5), false, true, 0.48);
+      else if (mode === 'triplet') { scheduleClickAt(t + stepSec/3, false, true, 0.46); scheduleClickAt(t + stepSec*2/3, false, true, 0.46); }
+      else if (mode === 'sixteenth') { scheduleClickAt(t + stepSec*0.25, false, true, 0.38); scheduleClickAt(t + stepSec*0.5, false, true, 0.50); scheduleClickAt(t + stepSec*0.75, false, true, 0.38); }
+    }
+    function flashBeatUI(beatInBar, isAccent, isSilent, barNum) {
+      resetDots();
+      document.getElementById(`beatDot${((beatInBar - 1) % 4) + 1}`)?.classList.add(isAccent ? 'accent-active' : 'active');
+      document.getElementById(`pmLedDot${beatInBar}`)?.classList.add(isSilent ? 'gap-muted-active' : (isAccent ? 'accent-active' : 'active'));
+      pmLastAccent = isAccent; pmPulseUntil = performance.now() + 170;
+      const arm = document.getElementById('pmPendulumArmGroup');
+      if (arm) { arm.classList.remove('pm-pend-glow-pri','pm-pend-glow-accent','pm-pend-glow-gap'); arm.classList.add(isSilent?'pm-pend-glow-gap':(isAccent?'pm-pend-glow-accent':'pm-pend-glow-pri')); }
+      updateBarProgressUI(barNum, beatInBar, isSilent);
+    }
+    function runMetroScheduler(tok) {
+      if (!isMetronomeRunning || tok !== metroSessionTok || metroStoppingFinal) return;
+      if (!audioCtx || audioCtx.state !== 'running') { if (audioCtx) audioCtx.resume().catch(() => {}); return; }
+      const defSec = 60 / Math.max(40, Math.min(240, appState.targetBpm || 120)), beatsInBar = getBeatsPerBar();
+      const stopBars = appState.mainTab === 'metro' ? (Number(appState.metroAutoStopBars) || 0) : 0, maxBeats = stopBars > 0 ? stopBars * beatsInBar : 0;
+      const nowA = audioCtx.currentTime; if (metroNextAudioTime < nowA - 0.14) metroNextAudioTime = nowA + 0.03;
+      let guard = 0;
+      while (metroNextAudioTime < nowA + 0.105 && guard < 4) {
+        guard++; const stepSec = metroDynamicSec || defSec; metroBeatCount++;
+        const barIdx0 = Math.floor((metroBeatCount - 1) / beatsInBar), barNum = barIdx0 + 1, beatInBar = ((metroBeatCount - 1) % beatsInBar) + 1;
+        const isAccent = beatInBar === 1 && appState.metroAccentOn !== false, gap = getGapState(barIdx0), schedT = Math.max(nowA + 0.004, metroNextAudioTime);
+        metroTimeline.push({ beatCount: metroBeatCount, startAudio: schedT, stepSec }); if (metroTimeline.length > 10) metroTimeline.shift();
+        if (!gap.silent) scheduleBeatClicks(schedT, stepSec, isAccent);
+        const delayMs = Math.max(0, Math.round((schedT - audioCtx.currentTime) * 1000));
+        if (delayMs <= 8) flashBeatUI(beatInBar, isAccent, gap.silent, barNum);
+        else { const tid = setTimeout(() => { if (isMetronomeRunning && tok === metroSessionTok) flashBeatUI(beatInBar, isAccent, gap.silent, barNum); }, delayMs); metroVisualTimers.push(tid); }
+        metroNextAudioTime += stepSec;
+        if (metroBlendActive && metroDynamicSec && metroTargetSec) {
+          metroDynamicSec = metroDynamicSec * 0.42 + metroTargetSec * 0.58;
+          if (Math.abs(metroDynamicSec - metroTargetSec) < 0.0015) { metroDynamicSec = metroTargetSec; metroBlendActive = false; }
+        }
+        if (maxBeats > 0 && metroBeatCount >= maxBeats) {
+          metroStoppingFinal = true;
+          metroAutoStopTid = setTimeout(() => {
+            if (!isMetronomeRunning || tok !== metroSessionTok) return;
+            stopMetronome(); resetDots(); sessionMetroReps++;
+            appState.repLogs.push({ t: Date.now(), day: getDayKey(), bars: stopBars, bpm: appState.targetBpm });
+            saveState(); syncMetroUI(); showToast(`🎉 ${sessionMetroReps}周目クリア（${stopBars}小節完走）！`);
+          }, Math.max(50, Math.round(((schedT + stepSec * 0.9) - audioCtx.currentTime) * 1000)));
+          break;
+        }
+      }
+    }
+
+    function setMicShield(on) { if (micStream) micStream.getAudioTracks().forEach(t => { t.enabled = !on; }); }
+    function startStandaloneMetronome() {
+      initAudio(); stopMetronome();
+      if (isMicActive && !(appState.mainTab === 'metro' && appState.metroVisualOnly)) setMicShield(true);
+      isMetronomeRunning = true; metroStoppingFinal = false; metroDynamicSec = null; metroBlendActive = false; metroBeatCount = 0; metroTimeline = [];
+      metroSessionTok++; const tok = metroSessionTok;
+      getClickBuffer(appState.clickSound || 'pro_hp', true, !!appState.headphoneBoost);
+      getClickBuffer(appState.clickSound || 'pro_hp', false, !!appState.headphoneBoost);
+      const launch = () => {
+        if (!isMetronomeRunning || tok !== metroSessionTok) return;
+        metroNextAudioTime = (audioCtx ? audioCtx.currentTime : 0) + 0.05;
+        runMetroScheduler(tok); metroIntervalId = setInterval(() => runMetroScheduler(tok), 25);
+        if (appState.mainTab === 'metro' && appState.metroPendulumOn) startPendulumLoop();
+      };
+      if (audioCtx && audioCtx.state !== 'running') audioCtx.resume().then(launch).catch(launch); else launch();
+      document.getElementById('standaloneMetroBtn')?.classList.add('bg-cyan-600', 'text-white'); syncMetroPlayBtn();
+    }
+    function startFifthBeatMetronome(originPerf, predInfo) {
+      initAudio(); stopMetronome(); if (isMicActive) setMicShield(true);
+      isMetronomeRunning = true; metroStoppingFinal = false; metroBeatCount = 0; metroTimeline = []; metroSessionTok++; const tok = metroSessionTok;
+      const tSec = 60 / appState.targetBpm;
+      metroDynamicSec = predInfo?.initialNextSec || tSec; metroTargetSec = tSec; metroBlendActive = !!predInfo?.blend;
+      const rem = Math.max(0.005, (predInfo?.firstGapSec || tSec) - Math.max(0, (performance.now() - originPerf) / 1000));
+      if (audioCtx) metroNextAudioTime = audioCtx.currentTime + rem;
+      runMetroScheduler(tok); metroIntervalId = setInterval(() => runMetroScheduler(tok), 25);
+      if (appState.mainTab === 'metro' && appState.metroPendulumOn) startPendulumLoop(); syncMetroPlayBtn();
+    }
+    function stopMetronome() {
+      const was = isMetronomeRunning; metroSessionTok++; clearInterval(metroIntervalId); metroIntervalId = null;
+      clearTimeout(metroAutoStopTid); metroAutoStopTid = null; metroVisualTimers.forEach(clearTimeout); metroVisualTimers = [];
+      isMetronomeRunning = false; metroStoppingFinal = false; stopPendulumLoop();
+      if (was) { micMuteUntil = performance.now() + 260; if (isMicActive) setTimeout(() => { if (!isMetronomeRunning) setMicShield(false); }, 140); }
+      document.getElementById('standaloneMetroBtn')?.classList.remove('bg-cyan-600', 'text-white'); syncMetroPlayBtn(); updateBarProgressUI(0, 0, false);
+    }
+    function toggleStandaloneMetronome() { if (isMetronomeRunning) { stopMetronome(); resetDots(); } else startStandaloneMetronome(); }
+    function toggleProMetronomePlay() { if (isMetronomeRunning) { stopMetronome(); resetDots(); } else startStandaloneMetronome(); }
+    function stopMetronomeAndReset() { stopMetronome(); tapTimes = []; resetDots(); showPadView('initial'); setStatus('目標BPMをイメージして 1・2・3・4 と4回刻んでください', 'text-cyan-400'); }
+
+    function renderPendulumFrame() {
+      pmPendulumRaf = null; if (!isMetronomeRunning || appState.mainTab !== 'metro' || !appState.metroPendulumOn) return;
+      const arm = document.getElementById('pmPendulumArmGroup'); if (!arm || !audioCtx) return;
+      const bpm = appState.targetBpm || 120, maxDeg = bpm >= 185 ? 25 : (bpm >= 145 ? 28 : 31), nowA = audioCtx.currentTime;
+      let angle = 0;
+      if (metroTimeline.length > 0) {
+        const first = metroTimeline[0];
+        if (nowA < first.startAudio && first.beatCount === 1) angle = -maxDeg * (1 - Math.min(1, (first.startAudio - nowA) / 0.05));
+        else {
+          let act = first; for (let i = metroTimeline.length - 1; i >= 0; i--) { if (nowA >= metroTimeline[i].startAudio) { act = metroTimeline[i]; break; } }
+          const frac = Math.max(0, Math.min(1, (nowA - act.startAudio) / Math.max(0.12, act.stepSec)));
+          angle = ((act.beatCount % 2) === 1 ? 1 : -1) * (-Math.cos(Math.PI * frac)) * maxDeg;
+        }
+      }
+      arm.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+      document.getElementById('pmPendApexLeft')?.setAttribute('opacity', angle < -maxDeg * 0.82 ? '0.92' : '0.14');
+      document.getElementById('pmPendApexRight')?.setAttribute('opacity', angle > maxDeg * 0.82 ? '0.92' : '0.14');
+      pmPendulumRaf = requestAnimationFrame(renderPendulumFrame);
+    }
+    function startPendulumLoop() { cancelAnimationFrame(pmPendulumRaf); pmPendulumRaf = requestAnimationFrame(renderPendulumFrame); }
+    function stopPendulumLoop() { cancelAnimationFrame(pmPendulumRaf); pmPendulumRaf = null; const arm = document.getElementById('pmPendulumArmGroup'); if (arm) arm.style.transform = 'rotate(0deg)'; }
+
+    function bindRotaryDial() {
+      const dial = document.getElementById('proMetroDialWrap'); if (!dial) return;
+      let dragging = false, prevA = 0, acc = 0;
+      const getA = (x, y) => { const r = dial.getBoundingClientRect(); return Math.atan2(y - (r.top + r.height / 2), x - (r.left + r.width / 2)) * (180 / Math.PI); };
+      dial.addEventListener('pointerdown', ev => { if (ev.cancelable) ev.preventDefault(); initAudio(); dragging = true; acc = 0; prevA = getA(ev.clientX, ev.clientY); dial.classList.add('dial-dragging'); try { dial.setPointerCapture(ev.pointerId); } catch (_) {} });
+      dial.addEventListener('pointermove', ev => {
+        if (!dragging) return; const cur = getA(ev.clientX, ev.clientY); let d = cur - prevA;
+        if (d > 180) d -= 360; if (d < -180) d += 360; prevA = cur; acc += d;
+        if (Math.abs(acc) >= 6.5) { const steps = Math.trunc(acc / 6.5); acc -= steps * 6.5; setTargetBPM((appState.targetBpm || 120) + steps); }
+      });
+      const end = ev => { dragging = false; dial.classList.remove('dial-dragging'); try { dial.releasePointerCapture(ev.pointerId); } catch (_) {} };
+      dial.addEventListener('pointerup', end); dial.addEventListener('pointercancel', end);
+    }
+
+    function handleProMetroTapTempo(e) {
+      if (e && e.cancelable) e.preventDefault(); initAudio();
+      if (appState.metroCountInMode) { if (isMetronomeRunning) { stopMetronome(); resetDots(); return; } handleMetroCountInHit(false, performance.now()); return; }
+      const now = performance.now(); if (pmTapTimes.length && now - pmTapTimes[pmTapTimes.length - 1] > 2200) pmTapTimes = [];
+      pmTapTimes.push(now); if (pmTapTimes.length > 6) pmTapTimes.shift();
+      const sub = document.getElementById('proMetroTapSub');
+      if (pmTapTimes.length >= 2) {
+        let sum = 0; for (let i = 1; i < pmTapTimes.length; i++) sum += pmTapTimes[i] - pmTapTimes[i - 1];
+        const bpm = 60000 / (sum / (pmTapTimes.length - 1)); setTargetBPM(Math.round(bpm));
+        if (sub) sub.textContent = `実測 ${bpm.toFixed(1)} (${pmTapTimes.length}打)`;
+      } else if (sub) sub.textContent = '1打目... 続けて連打';
+    }
+    function handleMetroCountInHit(fromMic, exactPerf) {
+      const now = typeof exactPerf === 'number' ? exactPerf : performance.now(), exp = 60000 / appState.targetBpm, sub = document.getElementById('proMetroTapSub');
+      if (!pmCountInTimes.length || now - pmCountInTimes[pmCountInTimes.length - 1] > Math.max(1300, exp * 1.75)) {
+        pmCountInTimes = [now]; resetDots(); document.getElementById('pmLedDot1')?.classList.add('accent-active'); if (sub) sub.textContent = '1 / 4 打目...'; return;
+      }
+      if (now - pmCountInTimes[pmCountInTimes.length - 1] < (fromMic ? 215 : 135)) return;
+      pmCountInTimes.push(now); const cnt = pmCountInTimes.length; resetDots();
+      document.getElementById(`pmLedDot${((cnt - 1) % getBeatsPerBar()) + 1}`)?.classList.add('active');
+      if (cnt < 4) { if (sub) sub.textContent = `${cnt} / 4 打目...`; return; }
+      const iv = [pmCountInTimes[1]-pmCountInTimes[0], pmCountInTimes[2]-pmCountInTimes[1], pmCountInTimes[3]-pmCountInTimes[2]]; pmCountInTimes = [];
+      const meas = 60000 / ((iv[0]+iv[1]+iv[2])/3), diff = meas - appState.targetBpm;
+      const pred = recordAnatomyAndPredict(iv, meas, diff, Math.abs(diff) <= appState.tolerance);
+      if (sub) sub.textContent = `実測 ${meas.toFixed(1)} BPM`;
+      startFifthBeatMetronome(now - (fromMic ? (appState.fifthBeatAdvanceMs ?? 82) : 32), { firstGapSec: pred.firstGapSec, initialNextSec: 60/appState.targetBpm, blend: true });
+    }
+
+    async function toggleMicDetection() { if (isMicActive) stopMic(); else await startMic(); }
+    async function startMic() {
+      try {
+        stopMic(); initAudio();
+        let stream = null;
+        try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
+        catch (_) { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+        micStream = stream;
+        if (!audioCtx) { const Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) audioCtx = new Ctx(); }
+        if (audioCtx.state !== 'running') audioCtx.resume().catch(() => {});
+        const prof = MIC_PROFILES[appState.micInstrument] || MIC_PROFILES.stick;
+        const source = audioCtx.createMediaStreamSource(micStream);
+        const hp = audioCtx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = prof.hpFreq; hp.Q.value = prof.hpQ;
+        const p1 = audioCtx.createBiquadFilter(); p1.type = 'peaking'; p1.frequency.value = prof.p1Freq; p1.Q.value = prof.p1Q; p1.gain.value = prof.p1Gain;
+        const p2 = audioCtx.createBiquadFilter(); p2.type = 'peaking'; p2.frequency.value = prof.p2Freq; p2.Q.value = prof.p2Q; p2.gain.value = prof.p2Gain;
+        const analyser = audioCtx.createAnalyser(); analyser.fftSize = 1024; analyser.smoothingTimeConstant = 0;
+        source.connect(hp); hp.connect(p1); p1.connect(p2); p2.connect(analyser);
+        micNodes = { source, hp, p1, p2, analyser }; isMicActive = true; micArmed = true; micFloor = 2.0; lastMicHit = 0; syncMicUI();
+        const buf = new Float32Array(analyser.fftSize); let lastPoll = performance.now(), prevLv = 0, lastPeak = 0;
+        micPollId = setInterval(() => {
+          if (!isMicActive) return; const now = performance.now(); if (audioCtx.state !== 'running') return;
+          analyser.getFloatTimeDomainData(buf); const sr = audioCtx.sampleRate || 48000;
+          const sIdx = buf.length - Math.min(buf.length, Math.max(256, Math.ceil(((now - lastPoll) / 1000) * sr) + 64)); lastPoll = now;
+          let maxA = 0; for (let i = sIdx; i < buf.length; i++) { const a = Math.abs(buf[i]); if (a > maxA) maxA = a; }
+          const isGtr = appState.micInstrument === 'guitar';
+          const lv = maxA <= 0.0008 ? 0 : Math.min(100, Math.round(Math.pow(Math.min(1, maxA * (isGtr ? 3.45 : 3.2)), 0.72) * 105));
+          const bar = document.getElementById('quickMicLevelBar'); if (bar) bar.style.width = `${lv}%`;
+          if (now < micMuteUntil || isMetronomeRunning) { prevLv = lv; return; }
+          const dt = now - lastMicHit; if (!micArmed && lv > lastPeak && dt < 70) lastPeak = lv;
+          if (!micArmed && ((dt > (isGtr ? 75 : 55) && (lv <= Math.max(micFloor + 2.2, micThreshold * 0.65) || lv <= lastPeak * 0.5)) || dt > 210)) micArmed = true;
+          const attack = lv >= micThreshold && lv >= (micFloor * 1.4 + 2.5) && ((lv - prevLv) >= 2.1 || lv >= micThreshold * 1.38);
+          micFloor = lv < micFloor ? (micFloor * 0.78 + lv * 0.22) : (!attack ? micFloor * 0.96 + lv * 0.04 : micFloor); prevLv = lv;
+          if (micArmed && attack && dt >= (isGtr ? 235 : 215)) {
+            let onset = buf.length - 1; const ampTh = Math.max(0.0025, maxA * 0.22);
+            for (let i = sIdx; i < buf.length; i++) { if (Math.abs(buf[i]) >= ampTh) { onset = i; break; } }
+            const hitPerf = now - ((buf.length - 1 - onset) / sr) * 1000;
+            lastMicHit = now; lastPeak = lv; micArmed = false;
+            if (micCalibrating) {
+              micCalibPeaks.push(lv);
+              if (micCalibPeaks.length < 4) setStatus(`🎤 自動感度調整 ${micCalibPeaks.length}/4打 検知OK！あと${4 - micCalibPeaks.length}打`, 'text-purple-300');
+              else { const opt = Math.max(6, Math.min(65, Math.round(Math.min(...micCalibPeaks) * 0.56))); micCalibrating = false; micCalibPeaks = []; setMicThreshold(opt); syncMicUI(); setStatus(`✅ 4打自動調整完了！感度を ${opt} に設定しました`, 'text-emerald-400'); showToast(`🎤 最適感度 (${opt}) に自動設定しました！`); }
+              return;
+            }
+            handleTap(null, true, hitPerf);
+          }
+        }, 12);
+      } catch (err) { openModal('micDiagModal'); }
+    }
+    function stopMic() {
+      clearInterval(micPollId); micPollId = null;
+      if (micNodes) { try { micNodes.source.disconnect(); } catch (_) {} micNodes = null; }
+      if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+      isMicActive = false; micCalibrating = false; syncMicUI();
+    }
+    async function autoCalibrateMic() {
+      if (micCalibrating) { micCalibrating = false; setMicThreshold(micPreCalibTh); syncMicUI(); setStatus('自動感度調整をキャンセルしました', 'text-slate-300'); return; }
+      if (!isMicActive) { await startMic(); if (!isMicActive) return; }
+      stopMetronome(); tapTimes = []; resetDots(); micPreCalibTh = micThreshold; micCalibrating = true; micCalibPeaks = []; micThreshold = 7; syncMicUI();
+      setStatus('🥢 普段の強さで4回叩いてください（再タップで取消）', 'text-purple-300');
+    }
+    function setMicInstrument(inst) {
+      appState.micInstrument = inst === 'guitar' ? 'guitar' : 'stick';
+      micThreshold = appState.micInstrument === 'guitar' ? (appState.micGuitarThreshold || 16) : (appState.micStickThreshold || 15);
+      if (micNodes && audioCtx) { const p = MIC_PROFILES[appState.micInstrument]; micNodes.hp.frequency.value = p.hpFreq; micNodes.p1.frequency.value = p.p1Freq; micNodes.p1.gain.value = p.p1Gain; micNodes.p2.gain.value = p.p2Gain; }
+      syncMicUI(); saveState(); showToast(appState.micInstrument === 'guitar' ? '🎸 ギター叩き／手拍子モードに切替' : '🥢 スティック木音モードに切替');
+    }
+    function setMicThreshold(val) {
+      micThreshold = Math.max(4, Math.min(75, parseInt(val, 10) || 15));
+      if (appState.micInstrument === 'guitar') appState.micGuitarThreshold = micThreshold; else appState.micStickThreshold = micThreshold;
+      document.getElementById('quickMicThreshVal').textContent = micThreshold;
+      document.getElementById('quickMicSlider').value = micThreshold;
+      document.getElementById('quickMicThreshMarker').style.left = `${micThreshold}%`; saveState();
+    }
+
+    function setTestQuestionCount(n) {
+      appState.testQuestionCount = n;
+      [5,10,15].forEach(v => { const b = document.getElementById(`testQBtn-${v}`); if (b) b.className = v===n?'px-2 py-0.5 rounded bg-cyan-600 text-white':'px-2 py-0.5 rounded text-slate-400'; });
+      saveState(); startTestDrill();
+    }
+    function setTestMode(m) {
+      appState.testMode = m;
+      ['randomBpm','classic','customRange'].forEach(k => { const b = document.getElementById(`testModeBtn-${k}`); if (b) b.className = k===m?'p-2 rounded-xl border border-cyan-500/50 bg-cyan-950/60 text-cyan-300':'p-2 rounded-xl border border-slate-800 bg-slate-900 text-slate-400'; });
+      document.getElementById('customRangeInputs')?.classList.toggle('hidden', m !== 'customRange'); startTestDrill();
+    }
+    function startTestTimer(now) {
+      testRunning = true; testSegPerf = now;
+      const tick = () => {
+        if (!testRunning) return; const ms = testAccumMs + (performance.now() - testSegPerf), t10 = Math.floor(ms / 100), s = Math.floor(t10 / 10);
+        document.getElementById('testTimerBadge').textContent = `⏱ ${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}.${t10%10}`;
+        testRaf = requestAnimationFrame(tick);
+      }; tick();
+    }
+    function pauseTestTimer(now) { if (testRunning) { testAccumMs += Math.max(0, now - testSegPerf); testRunning = false; } cancelAnimationFrame(testRaf); }
+    function startTestDrill(pool = null) {
+      pauseTestTimer(performance.now()); testAccumMs = 0; testLock = false; testDone = false; testResults = []; testIdx = 0;
+      document.getElementById('testTimerBadge').textContent = '⏱ 00:00.0';
+      const cnt = appState.testQuestionCount || 5, classics = [72,84,96,108,116,120,128,136,144,152,160,172,180];
+      if (pool && pool.length) testQuestions = pool;
+      else if (appState.testMode === 'classic') testQuestions = [...classics].sort(()=>Math.random()-0.5).slice(0,cnt).map((b,i)=>({label:`定番テンポ #${i+1}`,bpm:b}));
+      else if (appState.testMode === 'customRange') {
+        const lo = Math.min(220, Math.max(40, parseInt(document.getElementById('customMinBpm').value,10)||90));
+        const hi = Math.max(lo+5, Math.min(240, parseInt(document.getElementById('customMaxBpm').value,10)||160));
+        testQuestions = Array.from({length:cnt},(_,i)=>({label:`範囲テスト #${i+1}`,bpm:Math.floor(Math.random()*(hi-lo+1))+lo}));
+      } else testQuestions = Array.from({length:cnt},(_,i)=>({label:`ランダム課題 #${i+1}`,bpm:Math.floor(Math.random()*111)+70}));
+      document.getElementById('testScorecard').classList.add('hidden');
+      document.getElementById('testQuestionCard').classList.remove('hidden');
+      document.getElementById('sharedPadSection').classList.remove('hidden'); loadTestStep();
+    }
+    function loadTestStep() {
+      const q = testQuestions[testIdx]; if (!q) return finishTest();
+      document.getElementById('testProgressBadge').textContent = `STEP ${testIdx+1} / ${testQuestions.length}`;
+      document.getElementById('testStepBar').style.width = `${Math.round((testIdx/testQuestions.length)*100)}%`;
+      document.getElementById('testQuestionLabel').textContent = q.label;
+      document.getElementById('testBpmDisplay').textContent = `目標 ${q.bpm} BPM`;
+      setTargetBPM(q.bpm, true); showPadView('initial'); resetDots();
+    }
+    function handleTestStepResult(measured, diff, isPassed, nowPerf) {
+      pauseTestTimer(nowPerf); testLock = true;
+      playJudgeSound(isPassed?'pass':(diff<0?'slow':'fast'));
+      triggerProximityFlash(isPassed?'pass':(diff<0?'slow':'fast'), Math.abs(diff));
+      const q = testQuestions[testIdx]; testResults.push({label:q.label,target:q.bpm,measured,diff,passed:isPassed});
+      const isLast = testIdx + 1 >= testQuestions.length;
+      document.getElementById('testStepBar').style.width = `${Math.round(((testIdx+1)/testQuestions.length)*100)}%`;
+      setTimeout(() => { testLock = false; if (isLast) finishTest(); else { testIdx++; loadTestStep(); startTestTimer(performance.now()); } }, 800);
+    }
+    function finishTest() {
+      testDone = true; document.getElementById('testQuestionCard').classList.add('hidden');
+      document.getElementById('sharedPadSection').classList.add('hidden'); document.getElementById('testScorecard').classList.remove('hidden');
+      const tot = testResults.length, passCnt = testResults.filter(r=>r.passed).length, rate = (passCnt/tot)*100;
+      const avgErr = testResults.reduce((s,r)=>s+Math.abs(r.diff),0)/tot, signed = testResults.reduce((s,r)=>s+r.diff,0)/tot;
+      document.getElementById('testPassRate').textContent = `${rate.toFixed(0)}%`;
+      document.getElementById('testPassSub').textContent = `${passCnt} / ${tot} 問合格`;
+      document.getElementById('testTotalTime').textContent = document.getElementById('testTimerBadge').textContent.replace('⏱ ','');
+      document.getElementById('testAvgError').textContent = `平均誤差 ±${avgErr.toFixed(1)} BPM`;
+      document.getElementById('testRankBadge').textContent = rate>=90?'RANK S':(rate>=70?'RANK A':(rate>=50?'RANK B':'RANK C'));
+      let advice = '安定した素晴らしい体内時計です！';
+      if (signed >= 1.8) advice = `⚡ 全体的に平均 +${signed.toFixed(1)} BPM 走り気味です。1打目の前に1拍息を吐いて重心を落とすとピタッと合います。`;
+      else if (signed <= -1.8) advice = `🐢 全体的に平均 ${signed.toFixed(1)} BPM 遅れ気味です。頭の中で8分音符の裏拍を鳴らしてから入ると軽快に揃います。`;
+      else if (rate < 80) advice = '🧭 速い回と遅い回が混在しています。120 BPM（秒針の倍）を基準モノサシにして比較すると安定します。';
+      document.getElementById('testEvalComment').textContent = advice;
+      document.getElementById('testBreakdownList').innerHTML = testResults.map((r,i)=>`<div class="bg-slate-900/90 border border-slate-800 rounded-lg px-2.5 py-1.5 flex justify-between"><span class="font-bold text-slate-200">#${i+1} 目標 ${r.target} BPM</span><span class="font-mono ${r.passed?'text-emerald-400':'text-rose-400'}">${r.measured.toFixed(1)} (${r.diff>=0?'+':''}${r.diff.toFixed(1)})</span></div>`).join('');
+    }
+    function retryMissedTestBpms() { const m = testResults.filter(r=>!r.passed).map(r=>({label:`再挑戦 ${r.target}BPM`,bpm:r.target})); startTestDrill(m.length?m:null); }
+
+    function setTargetBPM(val, bypassLock = false) {
+      const n = Math.max(40, Math.min(240, Math.round(Number(val) || 120))); appState.targetBpm = n;
+      document.getElementById('gameTargetBpm').textContent = n; document.getElementById('gameBpmSlider').value = n;
+      document.getElementById('proMetroBpmValue').textContent = n; document.getElementById('proMetroBpmSlider').value = n;
+      document.getElementById('pmTempoMarking').textContent = n<60?'LARGO':n<76?'ADAGIO':n<108?'ANDANTE':n<120?'MODERATO':n<156?'ALLEGRO':n<176?'VIVACE':'PRESTO';
+      const ratio = (n - 40) / 200;
+      document.getElementById('proMetroDialArc')?.setAttribute('stroke-dashoffset', (427.26 * (1 - ratio)).toFixed(2));
+      document.getElementById('proMetroDialThumbGroup')?.setAttribute('transform', `rotate(${(((n-40)*7.2)%360).toFixed(1)} 80 80)`);
+      document.getElementById('pmPendulumWeightGroup')?.setAttribute('transform', `translate(0, ${(-10+ratio*102).toFixed(1)})`);
+      if (!bypassLock) saveState();
+    }
+    function adjustBPM(d) { setTargetBPM((appState.targetBpm || 120) + d); }
+    function applyQuickPresetBpm(bpm) { if (appState.targetBpmLocked) { showToast(`🔒 目標BPM（${appState.targetBpm} BPM）が固定中です`); return; } setTargetBPM(bpm); showToast(`🎯 目標 ${bpm} BPM にセットしました`); }
+    function pickRandomTargetBpm() { if (appState.targetBpmLocked) { showToast(`🔒 目標BPM（${appState.targetBpm} BPM）が固定中です`); return; } const rnd = Math.floor(Math.random()*101)+75; setTargetBPM(rnd); stopMetronomeAndReset(); showToast(`🎲 新しいお題：${rnd} BPM に挑戦！`); }
+    function toggleBpmLock() { appState.targetBpmLocked = !appState.targetBpmLocked; syncBpmLockUI(); saveState(); showToast(appState.targetBpmLocked?`🔒 目標BPM（${appState.targetBpm} BPM）を固定しました`:'🔓 目標BPMの固定を解除しました'); }
+    function syncBpmLockUI() {
+      const btn = document.getElementById('bpmLockBtn'); if (!btn) return;
+      btn.textContent = appState.targetBpmLocked ? '🔒 固定中' : '🔓 自由変更';
+      btn.className = appState.targetBpmLocked ? 'px-2.5 py-1 rounded-lg bg-emerald-500/25 text-emerald-300 border border-emerald-400/70 text-[11px] font-extrabold shrink-0 glow-emerald' : 'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-600 text-[11px] font-extrabold shrink-0';
+    }
+    function switchMainTab(tab) {
+      stopMetronome(); tapTimes = []; resetDots(); appState.mainTab = tab === 'metro' ? 'metro' : 'game';
+      document.getElementById('viewGame').classList.toggle('hidden', appState.mainTab !== 'game');
+      document.getElementById('viewMetro').classList.toggle('hidden', appState.mainTab !== 'metro');
+      document.getElementById('mainTabGame').className = appState.mainTab==='game'?'py-2.5 px-3 rounded-xl text-xs font-black transition bg-emerald-600 text-white border border-emerald-400/70 shadow-md flex items-center justify-center gap-1.5':'py-2.5 px-3 rounded-xl text-xs font-black transition bg-slate-900/80 text-slate-300 border border-slate-800 flex items-center justify-center gap-1.5';
+      document.getElementById('mainTabMetro').className = appState.mainTab==='metro'?'py-2.5 px-3 rounded-xl text-xs font-black transition bg-cyan-600 text-white border border-cyan-400/70 shadow-md flex items-center justify-center gap-1.5':'py-2.5 px-3 rounded-xl text-xs font-black transition bg-slate-900/80 text-slate-300 border border-slate-800 flex items-center justify-center gap-1.5';
+      saveState();
+    }
+    function switchGameSub(sub) {
+      stopMetronomeAndReset(); pauseTestTimer(performance.now()); appState.gameSub = sub;
+      ['pitari','normal','combo','test'].forEach(k => { const b = document.getElementById(`subTab-${k}`); if (b) b.className = k===sub?'py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-600 text-white border border-emerald-400/60 shadow':'py-1.5 rounded-lg text-[11px] font-extrabold bg-slate-900/80 text-slate-300 border border-slate-800'; });
+      document.getElementById('gameTargetCard').classList.toggle('hidden', sub === 'test');
+      document.getElementById('panelPitari').classList.toggle('hidden', sub !== 'pitari');
+      document.getElementById('panelNormal').classList.toggle('hidden', sub !== 'normal');
+      document.getElementById('panelCombo').classList.toggle('hidden', sub !== 'combo');
+      document.getElementById('panelTest').classList.toggle('hidden', sub !== 'test');
+      document.getElementById('sharedPadSection').classList.remove('hidden');
+      document.getElementById('metroControlsCard').classList.toggle('hidden', sub !== 'normal' && sub !== 'combo');
+      document.getElementById('intervalMonitorSection').classList.toggle('hidden', sub === 'test');
+      if (sub === 'test') startTestDrill(); saveState();
+    }
+    function setBeatType(beat) {
+      appState.beatType = ALL_BEATS.includes(beat) ? beat : '4拍';
+      ALL_BEATS.forEach(b => {
+        const g = document.getElementById(`beatBadge-${b}`); if (g) g.className = b===appState.beatType?'px-2 py-0.5 text-[10px] font-bold rounded bg-cyan-500 text-white':'px-2 py-0.5 text-[10px] font-bold rounded bg-slate-800 text-slate-400';
+        const p = document.getElementById(`pmBeatBtn-${b}`); if (p) p.className = `${b==='シャッフル'?'col-span-2 ':''}py-2 rounded-xl border ${b===appState.beatType?'bg-cyan-600 text-white border-cyan-400':'bg-slate-800 text-slate-300 border-slate-700'}`;
+      });
+      renderProMetroLeds(); syncMetroUI(); saveState();
+    }
+    function renderProMetroLeds() {
+      const row = document.getElementById('proMetroLedRow'); if (!row) return;
+      const beats = getBeatsPerBar(); row.style.gridTemplateColumns = `repeat(${beats}, minmax(0, 1fr))`;
+      row.innerHTML = Array.from({length:beats},(_,i)=>`<div id="pmLedDot${i+1}" class="beat-dot h-9 rounded-xl bg-slate-900 border ${i===0&&appState.metroAccentOn?'border-emerald-500/45 text-emerald-300':'border-slate-700 text-slate-400'} flex items-center justify-center text-xs font-black">${i+1}</div>`).join('');
+    }
+    function setSubdiv(m) { appState.metroSubdivMode = m; syncMetroUI(); saveState(); }
+    function setGapMode(m) { appState.metroGapMode = m; syncMetroUI(); updateBarProgressUI(0,0,false); saveState(); }
+    function setAutoStop(n) { appState.metroAutoStopBars = n; syncMetroUI(); saveState(); }
+    function setVisualCrossfade(v) {
+      const val = Math.max(0, Math.min(100, Math.round(Number(v) || 0))); appState.metroVisualCrossfade = val; appState.metroPendulumOn = val < 97;
+      const pendOp = appState.metroPendulumOn ? (val <= 50 ? 1 - (val/50)*0.12 : 0.88 * (1 - (val-50)/47)) : 0;
+      const card = document.getElementById('proMetroMainCard');
+      if (card) { card.style.setProperty('--pm-pend-opacity', pendOp.toFixed(2)); card.style.setProperty('--pm-led-opacity', (val>=50?1:0.22+(val/50)*0.78).toFixed(2)); }
+      document.getElementById('pmPendulumBgLayer')?.classList.toggle('pendulum-hidden', !appState.metroPendulumOn);
+      document.getElementById('pmVisualCrossfadeSlider').value = val;
+      document.getElementById('pmCrossfadeStateBadge').textContent = !appState.metroPendulumOn ? '💡 点滅 100%' : `⚖️ 共存 ${100-val}:${val}`;
+      syncMetroUI(); saveState();
+    }
+    function toggleProMetroPendulum() { setVisualCrossfade(appState.metroPendulumOn ? 100 : 50); }
+    function toggleProMetroVisualOnly() { appState.metroVisualOnly = !appState.metroVisualOnly; syncMetroUI(); saveState(); }
+    function toggleMetroCountIn() { appState.metroCountInMode = !appState.metroCountInMode; pmCountInTimes = []; syncMetroUI(); saveState(); }
+    function updateBarProgressUI(barNum, beatInBar, isSilent) {
+      const badge = document.getElementById('pmGapStatusBadge'), txt = document.getElementById('pmBarCounterText'), fill = document.getElementById('pmGapProgressBar');
+      if (!badge || !txt || !fill) return;
+      const beats = getBeatsPerBar(), stop = Number(appState.metroAutoStopBars) || 0;
+      if (!isMetronomeRunning || barNum <= 0) {
+        badge.textContent = appState.metroCountInMode ? '🥢 4打カウント待機中（1・2・3・4 で自動再生）' : '⏸ 待機中（再生で小節カウント表示）';
+        txt.textContent = stop > 0 ? `0 / ${stop} BAR` : 'BAR --'; fill.style.width = '0%'; return;
+      }
+      txt.textContent = stop > 0 ? `BAR ${barNum} / ${stop}` : `BAR ${barNum} • ${beatInBar}/${beats}`;
+      badge.textContent = isSilent ? '🔇 GAP無音小節！（テンポキープ！）' : `🔊 再生中 (${beatInBar} / ${beats}拍目)`;
+      fill.style.width = `${stop>0?Math.min(100,Math.round((((barNum-1)*beats+beatInBar)/(stop*beats))*100)):Math.round((beatInBar/beats)*100)}%`;
+    }
+    function setFifthPredMode(m) { appState.fifthPredMode = m; syncGrooveUI(); saveState(); }
+    function setSixthAfterMode(m) { appState.sixthAfterMode = m; syncGrooveUI(); saveState(); }
+    function setFifthAdv(ms) { appState.fifthBeatAdvanceMs = Math.max(0, Math.min(280, ms)); document.getElementById('fifthAdvBadge').textContent = `${appState.fifthBeatAdvanceMs}ms前倒し`; saveState(); }
+    function nudgeFifthAdv(d) { setFifthAdv((appState.fifthBeatAdvanceMs ?? 82) + d); }
+    function setFocusTarget(n) { appState.focusTarget = n; appState.currentStreak = 0; [3,5,10].forEach(v=>{const b=document.getElementById(`streakTarget-${v}`);if(b)b.className=v===n?'px-2 py-1 text-xs font-extrabold rounded bg-amber-500 text-slate-950':'px-2 py-1 text-xs font-bold rounded bg-slate-800 text-slate-400';}); syncComboUI(); saveState(); }
+    function resetFocusStreak() { appState.currentStreak = 0; syncComboUI(); }
+    function syncComboUI() {
+      document.getElementById('streakCounterText').textContent = `${appState.currentStreak} / ${appState.focusTarget}`;
+      document.getElementById('bestStreakDisplay').textContent = appState.bestStreak;
+      document.getElementById('streakProgressBar').style.width = `${Math.min(100, Math.round((appState.currentStreak/appState.focusTarget)*100))}%`;
+    }
+    function setClickSound(v) { appState.clickSound = v; document.getElementById('pmClickSoundSelect').value = v; saveState(); playClickNow(true); }
+    function setClickVolume(pct) { const v = Math.max(10, Math.min(400, parseInt(pct,10)||240)); appState.clickVolume = v/100; document.getElementById('pmVolSlider').value = v; document.getElementById('pmVolDisplay').textContent = `${v}%`; saveState(); }
+    function setTolerance(v) { appState.tolerance = Math.max(1, Math.min(10, parseInt(v,10)||3)); document.getElementById('gameTolText').textContent = appState.tolerance; document.getElementById('toleranceDisplay').textContent = `±${appState.tolerance} BPM`; document.getElementById('toleranceSlider').value = appState.tolerance; saveState(); }
+    function toggleMasterAudio() { initAudio(); appState.masterAudio = !appState.masterAudio; syncHeaderUI(); saveState(); if (appState.masterAudio) playClickNow(true); }
+    function toggleHpBoost() { appState.headphoneBoost = !appState.headphoneBoost; syncSettingsUI(); saveState(); playClickNow(true); }
+    function setTheme(t) { const map = { navy:'#060b16', sakura:'#130910', mint:'#05120f', amber:'#130b06', lavender:'#0c0817' }; appState.colorTheme = map[t]?t:'navy'; document.documentElement.setAttribute('data-theme', appState.colorTheme); document.getElementById('appThemeColorMeta')?.setAttribute('content', map[appState.colorTheme]); saveState(); }
+    function setStatus(txt, cls) { const b = document.getElementById('statusBanner'); if (b) { b.textContent = txt; b.className = `text-center py-2 px-3 rounded-xl bg-slate-900/85 border border-slate-800 text-xs font-bold min-h-[40px] flex items-center justify-center ${cls}`; } }
+    function syncHeaderUI() {
+      const btn = document.getElementById('masterAudioBtn');
+      document.getElementById('masterAudioIcon').textContent = appState.masterAudio?'🔊':'🔇';
+      document.getElementById('masterAudioText').textContent = appState.masterAudio?'音ON':'消音';
+      btn.className = appState.masterAudio?'px-2.5 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 glow-emerald':'px-2.5 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1 bg-rose-500/20 text-rose-400 border border-rose-500/40';
+    }
+    function syncPitariUI() {
+      document.getElementById('gameComboNum').textContent = gameCombo;
+      document.getElementById('tokkunSlowCount').textContent = tokkunStats.slow;
+      document.getElementById('tokkunPassCount').textContent = tokkunStats.pass;
+      document.getElementById('tokkunFastCount').textContent = tokkunStats.fast;
+      ['slow','pass','fast'].forEach(k => { const p = TOKKUN_SOUNDS[k][appState.tokkunSoundIdx[k]||0]; document.getElementById(k==='slow'?'tokkunSlowSoundLabel':(k==='pass'?'tokkunPassSoundLabel':'tokkunFastSoundLabel')).textContent = `${p.num} ${p.name}`; });
+    }
+    function syncGrooveUI() {
+      const act = 'py-1 px-1.5 rounded-lg bg-cyan-600 text-white border border-cyan-400', idl = 'py-1 px-1.5 rounded-lg bg-slate-800 text-slate-400 border border-slate-700';
+      document.getElementById('gfPredBtn-weight').className = appState.fifthPredMode==='weight'?act:idl;
+      document.getElementById('gfPredBtn-trend').className = appState.fifthPredMode==='trend'?act:idl;
+      document.getElementById('gfAfterBtn-blend').className = appState.sixthAfterMode==='blend'?act:idl;
+      document.getElementById('gfAfterBtn-keep').className = appState.sixthAfterMode==='keep'?act:idl;
+      document.getElementById('fifthAdvBadge').textContent = `${appState.fifthBeatAdvanceMs ?? 82}ms前倒し`;
+      document.getElementById('autoMetroModeSelect').value = appState.autoMetroMode || 'always';
+    }
+    function syncMicUI() {
+      const isG = appState.micInstrument === 'guitar';
+      document.getElementById('quickMicModeStickBtn').className = !isG?'px-1.5 py-0.5 rounded-md bg-cyan-600 text-white':'px-1.5 py-0.5 rounded-md text-slate-400';
+      document.getElementById('quickMicModeGuitarBtn').className = isG?'px-1.5 py-0.5 rounded-md bg-amber-500 text-slate-950 font-black':'px-1.5 py-0.5 rounded-md text-slate-400';
+      document.getElementById('quickMicToggleBtn').textContent = isMicActive?'● ON':'● OFF';
+      document.getElementById('quickMicToggleBtn').className = isMicActive?'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 glow-emerald':'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-800 text-slate-400 border border-slate-700';
+      document.getElementById('quickMicMeterRow').classList.toggle('hidden', !isMicActive);
+      document.getElementById('quickMicCalibBtn').textContent = micCalibrating?'⏹ 取消':'4打調整';
+      document.getElementById('pmMiniMicToggleBtn').textContent = isMicActive?'🎤 マイクON':'🎤 マイクOFF';
+      document.getElementById('pmMiniMicToggleBtn').className = isMicActive?'py-2 px-2.5 rounded-xl bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 text-[11px] font-extrabold':'py-2 px-2.5 rounded-xl bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-extrabold';
+      setMicThreshold(micThreshold);
+    }
+    function syncMetroPlayBtn() {
+      const btn = document.getElementById('proMetroPlayBtn'); if (!btn) return;
+      document.getElementById('proMetroPlayIcon').textContent = isMetronomeRunning?'⏹':'▶️';
+      document.getElementById('proMetroPlayLabel').textContent = isMetronomeRunning?'メトロノーム停止':'メトロノーム再生';
+      btn.className = isMetronomeRunning?'col-span-3 py-3.5 px-3 rounded-2xl bg-gradient-to-r from-rose-600 to-orange-600 text-white font-black text-sm shadow-lg border border-rose-300/60 flex items-center justify-center gap-1.5':'col-span-3 py-3.5 px-3 rounded-2xl bg-gradient-to-r from-cyan-600 to-teal-500 text-white font-black text-sm shadow-lg border border-cyan-300/50 flex items-center justify-center gap-1.5';
+    }
+    function syncMetroUI() {
+      document.getElementById('pmPendulumToggleBtn').textContent = appState.metroPendulumOn?'🕰️ 振り子ON':'🕰️ 振り子OFF';
+      document.getElementById('pmVisualOnlyBtn').textContent = appState.metroVisualOnly?'💡 光のみ':'🔊 音＋光';
+      document.getElementById('proMetroAccentBtn').textContent = appState.metroAccentOn?'🔔 1拍目アクセント ON':'➖ フラット (全拍同音)';
+      ['quarter','eighth','triplet','sixteenth','offbeat'].forEach(m=>{const b=document.getElementById(`pmSubBtn-${m}`);if(b)b.className=m===appState.metroSubdivMode?'py-2 rounded-xl bg-cyan-600 text-white border border-cyan-400':'py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700';});
+      Object.keys(GAP_PRESETS).forEach(k=>{const b=document.getElementById(`pmGapBtn-${k}`);if(!b)return;const sp=k==='1-1'?'col-span-2 ':'';b.className=k===appState.metroGapMode?`${sp}py-2 rounded-xl border ${k==='off'?'bg-cyan-600 text-white border-cyan-400':'bg-amber-500 text-slate-950 border-amber-300 font-black'}`:`${sp}py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700`;});
+      AUTO_STOPS.forEach(n=>{const b=document.getElementById(`pmStopBtn-${n}`);if(b)b.className=n===Number(appState.metroAutoStopBars)?'py-2 rounded-xl bg-emerald-600 text-white border border-emerald-400':'py-2 rounded-xl bg-slate-800 text-slate-300 border border-slate-700';});
+      const subNames = {quarter:'♩4分',eighth:'♫8分',triplet:'3連符',sixteenth:'♬16分',offbeat:'裏拍(＆)'}, stp = Number(appState.metroAutoStopBars)||0;
+      document.getElementById('pmStateSummaryPill').textContent = `${appState.beatType} • ${subNames[appState.metroSubdivMode]||'♩4分'} • ${stp?stp+'小節停止':'∞連続'}`;
+      document.getElementById('pmCountInToggleLbl').textContent = appState.metroCountInMode?'4打カウント起動: ON (待機中)':'4打カウント起動: OFF';
+      document.getElementById('pmCountInToggleBtn').className = appState.metroCountInMode?'flex-1 py-2 px-2.5 rounded-xl bg-emerald-600 text-white border border-emerald-300 text-xs font-black':'flex-1 py-2 px-2.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 text-xs font-black';
+      document.getElementById('proMetroTapMainLbl').textContent = appState.metroCountInMode?'🥢 4打カウント':'🥢 TAP TEMPO';
+      document.getElementById('pmSessionRepBadge').textContent = `${sessionMetroReps}周`;
+      document.getElementById('pmTodayRepSummary').textContent = `今日 ${(appState.repLogs||[]).filter(r=>r.day===getDayKey()).length}周`;
+      syncMetroPlayBtn();
+    }
+    function syncSettingsUI() {
+      document.getElementById('hpBoostBtn').textContent = appState.headphoneBoost?'● ON':'○ OFF';
+      document.getElementById('hpBoostBtn').className = appState.headphoneBoost?'px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs':'px-3 py-1.5 rounded-xl bg-slate-800 text-slate-400 border border-slate-700 font-bold text-xs';
+      document.getElementById('tapSoundToggleBtn').textContent = appState.countTapSound?'🔊 ON':'OFF';
+    }
+    function syncTodayMiniCount() { document.getElementById('imTodayCountBadge').textContent = `${(appState.countLogs||[]).filter(x=>x.day===getDayKey()).length}回`; }
+    function openGrowthModal() {
+      const logs = appState.countLogs || [], rec = logs.slice(-30);
+      document.getElementById('cgTodayTotal').textContent = `${logs.filter(x=>x.day===getDayKey()).length}回`;
+      document.getElementById('cgTotalReps').textContent = `${(appState.repLogs||[]).length}周`;
+      if (rec.length) {
+        document.getElementById('cgPassRate').textContent = `${Math.round((rec.filter(x=>x.pass).length/rec.length)*100)}%`;
+        document.getElementById('cgAvgJitter').textContent = `${Math.round(rec.reduce((s,x)=>s+(x.jit||0),0)/rec.length)}ms`;
+      }
+      if (rec.length >= 3) {
+        const m1 = rec.reduce((s,x)=>s+x.d1,0)/rec.length, m3 = rec.reduce((s,x)=>s+x.d3,0)/rec.length;
+        document.getElementById('cgHabitDiagnosis').textContent = m3 < m1 - 10 ? '1→2打目から3→4打目にかけて少し加速する（前ノリ）傾向があります。息を吐いて重心を落とすと初速から揃います。' : (m3 > m1 + 10 ? '1→2打目がやや速く、3→4打目でタメを作る傾向があります。最初の1→2打目の空間を少し広めに意識すると安定します。' : '3区間ともフラットで非常に安定したタイム感です！');
+      }
+      document.getElementById('cgRecentLogsList').innerHTML = logs.slice(-20).reverse().map(r=>`<div class="bg-slate-950/80 border border-slate-800 rounded-xl px-2.5 py-1.5 flex justify-between text-[11px]"><span class="font-mono text-white">実測 ${r.bpm} <span class="text-slate-400">(目標${r.target})</span></span><span class="font-mono ${r.pass?'text-emerald-300':'text-rose-300'}">${r.pass?'PASS':(r.diff>0?'+'+r.diff:r.diff)} / ブレ${r.jit}ms</span></div>`).join('') || '<div class="text-slate-500 text-center py-2">まだ履歴がありません</div>';
+      openModal('countGrowthModal');
+    }
+    function clearGrowthLogs() { appState.countLogs = []; appState.repLogs = []; saveState(); syncTodayMiniCount(); openGrowthModal(); showToast('🗑️ 履歴を消去しました'); }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState(); setTheme(appState.colorTheme || 'navy'); bindRotaryDial();
+      setTargetBPM(appState.targetBpm || 120, true); setTolerance(appState.tolerance || 3);
+      setClickVolume(Math.round((appState.clickVolume || 2.4) * 100));
+      document.getElementById('pmClickSoundSelect').value = appState.clickSound || 'pro_hp';
+      setBeatType(appState.beatType || '4拍'); setVisualCrossfade(appState.metroVisualCrossfade ?? 50);
+      syncHeaderUI(); syncBpmLockUI(); syncPitariUI(); syncGrooveUI(); syncComboUI(); syncMicUI(); syncSettingsUI(); syncTodayMiniCount();
+      switchGameSub(appState.gameSub || 'pitari'); switchMainTab(appState.mainTab || 'game');
+    });
+  </script>
+</body>
+</html>
